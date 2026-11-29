@@ -1,0 +1,37 @@
+databases:
+  - name: muebles-mendoza-db
+    plan: free
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: muebles-hermanos-mendoza
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: muebles-mendoza-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: hermanosmendoza@gmail.com
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CORREO_SMTP
+        value: smtp.gmail.com
+      - key: CORREO_SMTP_PUERTO
+        value: "587"
+      - key: CORREO_USUARIO
+        value: hermanosmendoza@gmail.com
+      - key: CORREO_REMITENTE
+        value: hermanosmendoza@gmail.com
+      - key: CORREO_CLAVE
+        sync: false
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: PYTHONUNBUFFERED
+        value: "true"

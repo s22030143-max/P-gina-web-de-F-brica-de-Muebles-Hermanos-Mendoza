@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+{% from "_barras_colores.html" import barras_colores %}
+
+{% block titulo %}Fábrica de Muebles Hermanos Mendoza · Muebles de madera a medida{% endblock %}
+
+{% block contenido %}
+<section class="hero" id="inicio">
+  <div class="contenedor hero-grid">
+    <div class="hero-texto" data-reveal>
+      <p class="etiqueta">Muebles a tu estilo</p>
+      <h1>Diseño y <em>estilo para tu hogar.</em></h1>
+      <p class="hero-descripcion">
+        En Hermanos Mendoza somos una empresa comprometida con el diseño y el
+        estilo de tu hogar.
+      </p>
+      {% if not usuario or usuario.rol != 'admin' %}
+        <div class="hero-acciones">
+          <a class="boton boton--primario" href="{{ url_for('catalogo') }}">Ver catálogo</a>
+          <a class="boton boton--fantasma" href="{{ url_for('pedido') }}">Hacer un pedido</a>
+        </div>
+      {% endif %}
+      <ul class="hero-valores">
+        <li>Materiales de calidad</li>
+        <li>Hecho a mano</li>
+        <li>Diseño a medida</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" data-reveal style="--retraso: .12s">
+      <div class="hero-marco">
+        <img src="{{ url_for('imagen', nombre='hero-taller.svg') }}" alt="Ilustración del taller de carpintería Hermanos Mendoza" width="800" height="980">
+      </div>
+      <div class="hero-tarjeta">
+        <span class="hero-tarjeta-icono" aria-hidden="true">✦</span>
+        <div>
+          <strong>Hecho a mano</strong>
+          <small>Una pieza a la vez, en nuestra fábrica</small>
+        </div>
+      </div>
+      <span class="hero-sello">Desde la fábrica<br>para tu hogar</span>
+    </div>
+  </div>
+</section>
+
+<section class="valores">
+  <div class="contenedor valores-grid">
+    <article class="valor" data-reveal>
+      <span class="valor-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6M4 20h16"/></svg>
+      </span>
+      <div>
+        <h3>Maderas seleccionadas</h3>
+        <p>Elegimos cada modelo por su resistencia y su belleza natural.</p>
+      </div>
+    </article>
+    <article class="valor" data-reveal style="--retraso: .08s">
+      <span class="valor-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-5h6v5"/></svg>
+      </span>
+      <div>
+        <h3>Diseño a medida</h3>
+        <p>Adaptamos medidas, maderas y acabados al espacio y al estilo de tu casa.</p>
+      </div>
+    </article>
+    <article class="valor" data-reveal style="--retraso: .16s">
+      <span class="valor-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.2 5.6.7-4.1 3.9 1.1 5.6L12 15.7 7 18.4l1.1-5.6L4 8.9l5.6-.7L12 3z"/></svg>
+      </span>
+      <div>
+        <h3>Acabados que duran</h3>
+        <p>Hacemos nuestros modelos con productos de calidad para que luzcan bien por años.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+{% if not usuario or usuario.rol != 'admin' %}
+<section class="seccion seccion--ambientes" id="categorias">
+  <div class="contenedor">
+    <header class="seccion-cabecera" data-reveal>
+      <div>
+        <p class="etiqueta">Explora por ambiente</p>
+        <h2>Muebles para cada rincón de tu casa</h2>
+      </div>
+      <a class="enlace-flecha" href="{{ url_for('catalogo') }}">Ver todas las categorías <span aria-hidden="true">→</span></a>
+    </header>
+
+    <div class="rejilla rejilla--3">
+      <a class="ambiente" href="{{ url_for('catalogo', categoria='Cocina') }}" data-reveal>
+        <img src="{{ url_for('imagen', nombre='cocina-integral.svg') }}" alt="Muebles de cocina integral de madera" loading="lazy" width="800" height="600">
+        <div class="ambiente-info">
+          <span class="ambiente-etiqueta">Cocina</span>
+          <h3>Cocinas que se viven</h3>
+          <span class="ambiente-enlace">Ver muebles de cocina →</span>
+        </div>
+      </a>
+
+      <a class="ambiente" href="{{ url_for('catalogo', categoria='Muebles infantiles') }}" data-reveal style="--retraso: .08s">
+        <img src="{{ url_for('imagen', nombre='cama-infantil.svg') }}" alt="Muebles infantiles de madera" loading="lazy" width="800" height="600">
+        <div class="ambiente-info">
+          <span class="ambiente-etiqueta">Muebles infantiles</span>
+          <h3>Un cuarto para soñar</h3>
+          <span class="ambiente-enlace">Ver muebles infantiles →</span>
+        </div>
+      </a>
+
+      <a class="ambiente" href="{{ url_for('catalogo', categoria='Recámaras') }}" data-reveal style="--retraso: .16s">
+        <img src="{{ url_for('imagen', nombre='cama-bosque.svg') }}" alt="Muebles para recámaras de madera" loading="lazy" width="800" height="600">
+        <div class="ambiente-info">
+          <span class="ambiente-etiqueta">Recámaras</span>
+          <h3>Descanso hecho a mano</h3>
+          <span class="ambiente-enlace">Ver muebles para recámaras →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="destacados">
+  <div class="contenedor">
+    <header class="seccion-cabecera" data-reveal>
+      <div>
+        <p class="etiqueta">Selección de la fábrica</p>
+        <h2>Piezas que imaginamos para ti</h2>
+      </div>
+      <a class="enlace-flecha" href="{{ url_for('catalogo') }}">Ver todo el catálogo <span aria-hidden="true">→</span></a>
+    </header>
+
+    <div class="rejilla rejilla--3">
+      {% for producto in destacados %}
+        <article class="producto" data-reveal style="--retraso: {{ loop.index0 * 0.08 }}s">
+          <a class="producto-imagen" href="{{ url_for('pedido', producto=producto.id) }}">
+            <img src="{{ url_for('imagen', nombre=producto.imagen) }}" alt="{{ producto.nombre }}" loading="lazy" width="800" height="600">
+            <span class="producto-categoria">{{ producto.categoria }}</span>
+          </a>
+          <div class="producto-cuerpo">
+            <h3>{{ producto.nombre }}</h3>
+            {{ barras_colores(producto.colores, producto.color, producto.color_hex) }}
+            <p class="producto-color">
+              {% for color in producto.colores %}
+                <span class="color-opcion">
+                  <span class="muestra-color" style="background: {{ color.hex }}"></span>
+                  {{ color.nombre }}
+                </span>
+              {% else %}
+                <span class="muestra-color" style="background: {{ producto.color_hex }}"></span>
+                {{ producto.color }}
+              {% endfor %}
+            </p>
+            <p>{{ producto.descripcion }}</p>
+            <div class="producto-pie">
+              <span class="precio">{{ producto.precio|precio }}</span>
+              <a class="boton boton--pequeno" href="{{ url_for('pedido', producto=producto.id) }}">Pedir</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion--crema" id="nosotros">
+  <div class="contenedor nosotros-grid">
+    <div class="nosotros-visual" data-reveal>
+      <div class="nosotros-marco">
+        <img src="{{ url_for('imagen', nombre='taller-detalle.svg') }}" alt="Ilustración de herramientas y madera en el taller" loading="lazy" width="700" height="820">
+      </div>
+      <div class="nosotros-sello">
+        <strong>HM</strong>
+        <span>Oficio de familia</span>
+      </div>
+    </div>
+
+    <div class="nosotros-texto" data-reveal style="--retraso: .1s">
+      <p class="etiqueta">Nosotros</p>
+      <h2>Un oficio que se hace con las manos y con paciencia</h2>
+      <p>
+        Somos un taller familiar dedicado a la carpintería. Cada mueble se piensa,
+        se corta y se ensambla aquí, cuidando la veta de la madera y esos detalles
+        que hacen la diferencia entre un mueble más y una pieza para toda la vida.
+      </p>
+      <ul class="lista-check">
+        <li>Trabajamos con materiales de calidad y proveedores de confianza.</li>
+        <li>Diseñamos contigo: medidas, color y terminación a tu gusto.</li>
+        <li>Entregamos con coordinación directa y atención personalizada.</li>
+      </ul>
+      <p class="firma">Hermanos Mendoza</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion proceso" id="proceso">
+  <div class="contenedor">
+    <header class="seccion-cabecera seccion-cabecera--clara" data-reveal>
+      <div>
+        <p class="etiqueta etiqueta--clara">Cómo trabajamos</p>
+        <h2>De una idea a un mueble en tu casa</h2>
+      </div>
+      <p class="proceso-intro">Un proceso simple, cercano y sin sorpresas. Tú nos cuentas, nosotros lo hacemos realidad.</p>
+    </header>
+
+    <div class="proceso-grid">
+      <article class="paso" data-reveal>
+        <span class="paso-numero">01</span>
+        <h3>Conversamos</h3>
+        <p>Nos cuentas qué necesitas, qué medidas y qué estilo tienes en mente.</p>
+      </article>
+      <article class="paso" data-reveal style="--retraso: .08s">
+        <span class="paso-numero">02</span>
+        <h3>Diseñamos y cotizamos</h3>
+        <p>Preparamos una propuesta a tu gusto y tú eliges el acabado.</p>
+      </article>
+      <article class="paso" data-reveal style="--retraso: .16s">
+        <span class="paso-numero">03</span>
+        <h3>Fabricamos y entregamos</h3>
+        <p>Construimos tu pieza desde cero en nuestra fábrica.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="seccion cta">
+  <div class="contenedor cta-caja" data-reveal>
+    <div>
+      <p class="etiqueta">Hablemos de tu proyecto</p>
+      <h2>¿Tienes un espacio que pide un mueble especial?</h2>
+      <p>Cuéntanos qué imaginas. Te ayudamos a definirlo y te enviamos una cotización sin compromiso.</p>
+    </div>
+    <a class="boton boton--primario boton--grande" href="{{ url_for('pedido') }}">Cuéntanos tu idea</a>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block titulo %}Iniciar sesión · Hermanos Mendoza{% endblock %}
+
+{% block contenido %}
+<section class="auth">
+  <div class="auth-caja">
+    <p class="etiqueta">Acceso a la página</p>
+    <h1>Iniciar sesión</h1>
+    <p class="auth-texto">Entra con tu correo y contraseña. Según tu cuenta, tendrás acceso de cliente o de administrador.</p>
+
+    <form class="auth-formulario" method="post" action="{{ url_for('acceso') }}" autocomplete="off">
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" value="{{ correo }}"
+               placeholder="Ingrese su correo Electronico" autocomplete="off" required>
+      </div>
+      <div class="campo">
+        <label for="clave">Contraseña</label>
+        <input id="clave" name="clave" type="password"
+               placeholder="Tu contraseña" autocomplete="new-password" required>
+      </div>
+      <button class="boton boton--oscuro" type="submit">Entrar a la página</button>
+    </form>
+
+    <p class="auth-enlace"><a href="{{ url_for('recuperar') }}">¿Olvidaste tu contraseña?</a></p>
+    <p class="auth-aviso">Si el navegador te rellena otro correo o contraseña, borra ambos campos y vuelve a escribirlos.</p>
+
+    <p class="auth-registro">¿Aún no tienes cuenta de cliente? <a href="{{ url_for('registro') }}">Créala aquí</a></p>
+  </div>
+</section>
+{% endblock %}

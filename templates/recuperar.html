@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block titulo %}Recuperar contraseña · Hermanos Mendoza{% endblock %}
+
+{% block contenido %}
+<section class="auth">
+  <div class="auth-caja">
+    <p class="etiqueta">Recuperar acceso</p>
+    <h1>¿Olvidaste tu contraseña?</h1>
+    <p class="auth-texto">Escribe el correo con el que entras a la página. Te enviaremos un enlace para poner una contraseña nueva.</p>
+
+    <form class="auth-formulario" method="post" action="{{ url_for('recuperar') }}" autocomplete="off">
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" value="{{ correo }}"
+               placeholder="tu@correo.com" autocomplete="off" required>
+      </div>
+      <button class="boton boton--oscuro" type="submit">Enviar enlace de recuperación</button>
+    </form>
+
+    {% if enlace_prueba %}
+      <div class="recuperacion-prueba">
+        <strong>Modo prueba</strong>
+        <p>Todavía no está configurado el correo. Abre este enlace para probar:</p>
+        <a href="{{ enlace_prueba }}">{{ enlace_prueba }}</a>
+      </div>
+    {% endif %}
+
+    <p class="auth-registro"><a href="{{ url_for('acceso') }}">Volver a iniciar sesión</a></p>
+  </div>
+</section>
+{% endblock %}

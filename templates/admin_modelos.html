@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "_barras_colores.html" import barras_colores %}
+
+{% block titulo %}Administrar modelos · Hermanos Mendoza{% endblock %}
+
+{% block contenido %}
+<section class="admin">
+  <div class="contenedor">
+    <div class="admin-cabecera">
+      <div>
+        <p class="etiqueta">Panel</p>
+        <h1>Modelos del catálogo</h1>
+        <p class="admin-descripcion">Aquí puedes editar nombre, precio, color y foto de cada mueble, agregar modelos nuevos o eliminarlos. Los modelos destacados aparecen en «Nuevos modelos».</p>
+      </div>
+      <div class="admin-acciones">
+        <a class="boton boton--primario" href="{{ url_for('admin_modelo_nuevo') }}">+ Agregar modelo</a>
+        <a class="boton boton--fantasma" href="{{ url_for('admin_pedidos') }}">Ver pedidos</a>
+      </div>
+    </div>
+
+    {% if productos %}
+      <div class="admin-modelos">
+        {% for producto in productos %}
+          <article class="admin-modelo">
+            <div class="admin-modelo-imagen">
+              <img src="{{ url_for('imagen', nombre=producto.imagen) }}" alt="{{ producto.nombre }}">
+            </div>
+            <div class="admin-modelo-cuerpo">
+              <span class="admin-modelo-categoria">{{ producto.categoria }}</span>
+              <h2>{{ producto.nombre }}</h2>
+              <p class="admin-modelo-precio">{{ producto.precio|precio }}</p>
+              {{ barras_colores(producto.colores, producto.color, producto.color_hex) }}
+              <p class="admin-modelo-color">
+                {% for color in producto.colores %}
+                  <span class="color-opcion">
+                    <span class="muestra-color" style="background: {{ color.hex }}"></span>
+                    {{ color.nombre }}
+                  </span>
+                {% else %}
+                  Sin colores cargados
+                {% endfor %}
+              </p>
+              {% if producto.destacado %}<span class="estado estado--nuevo">Destacado</span>{% endif %}
+
+              <div class="admin-modelo-acciones">
+                <a class="boton boton--oscuro" href="{{ url_for('admin_modelo_editar', producto_id=producto.id) }}">Editar modelo</a>
+                <a class="boton-estado" href="{{ url_for('admin_modelo_imagen', producto_id=producto.id) }}">Cambiar imagen</a>
+                <form method="post" action="{{ url_for('admin_modelo_destacado', producto_id=producto.id) }}">
+                  <button class="boton-estado" type="submit">
+                    {{ 'Quitar destacado' if producto.destacado else 'Marcar como destacado' }}
+                  </button>
+                </form>
+                <form method="post" action="{{ url_for('admin_modelo_eliminar', producto_id=producto.id) }}"
+                      onsubmit="return confirm('¿Eliminar {{ producto.nombre }} del catálogo?');">
+                  <button class="boton-estado boton-estado--peligro" type="submit">Eliminar modelo</button>
+                </form>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="vacio">
+        <h2>Todavía no hay modelos</h2>
+        <p>Agrega tu primer mueble para que aparezca en el catálogo.</p>
+        <a class="boton boton--primario" href="{{ url_for('admin_modelo_nuevo') }}">Agregar modelo</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

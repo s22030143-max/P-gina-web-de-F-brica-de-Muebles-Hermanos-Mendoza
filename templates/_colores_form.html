@@ -1,0 +1,35 @@
+{% macro campos_colores(colores_form) %}
+{% set colores = colores_form or [] %}
+{% set hex_iniciales = ['#b08a4f', '#6b4a32', '#e8ded1'] %}
+<div class="campo">
+  <label>Colores disponibles <span>(mínimo 3 diferentes)</span></label>
+  <p class="ayuda-colores">Escribe el nombre de cada acabado y elige su muestra. Las barras se pintan solas con el color elegido.</p>
+
+  <div class="colores-lista" id="colores-lista">
+    {% for color in colores %}
+      {% set valor = color.hex or '#b08a4f' %}
+      <div class="color-fila">
+        <span class="color-barra" style="background: {{ valor }}"></span>
+        <input type="text" name="color_nombre[]" value="{{ color.nombre }}"
+               placeholder="Ej. Roble natural" required>
+        <input type="color" name="color_hex[]" value="{{ valor }}"
+               aria-label="Muestra de color">
+        <button class="color-quitar" type="button" aria-label="Quitar este color">×</button>
+      </div>
+    {% endfor %}
+
+    {% for i in range(3 - colores|length) %}
+      <div class="color-fila">
+        <span class="color-barra" style="background: {{ hex_iniciales[i] }}"></span>
+        <input type="text" name="color_nombre[]" value=""
+               placeholder="Ej. Roble natural" required>
+        <input type="color" name="color_hex[]" value="{{ hex_iniciales[i] }}"
+               aria-label="Muestra de color">
+        <button class="color-quitar" type="button" aria-label="Quitar este color">×</button>
+      </div>
+    {% endfor %}
+  </div>
+
+  <button class="boton-estado" type="button" id="agregar-color">+ Agregar otro color</button>
+</div>
+{% endmacro %}

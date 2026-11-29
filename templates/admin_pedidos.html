@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block titulo %}Pedidos del taller · Hermanos Mendoza{% endblock %}
+
+{% block contenido %}
+<section class="admin">
+  <div class="contenedor">
+    <div class="admin-cabecera">
+      <div>
+        <p class="etiqueta">Panel</p>
+        <h1>Pedidos recibidos</h1>
+        <p class="admin-descripcion">Confirma cada pedido nuevo, luego selecciona al cliente en «Por atender» y márcalo como atendido.</p>
+      </div>
+      <div class="admin-acciones">
+        <a class="boton boton--primario" href="{{ url_for('admin_modelos') }}">Administrar modelos</a>
+        <a class="boton boton--fantasma" href="{{ url_for('inicio') }}">Volver al sitio</a>
+      </div>
+    </div>
+
+    <div class="admin-stats">
+      <article class="admin-stat">
+        <span class="admin-stat-numero">{{ cantidad_total }}</span>
+        <span class="admin-stat-label">Pedidos totales</span>
+      </article>
+      <article class="admin-stat admin-stat--nuevo">
+        <span class="admin-stat-numero">{{ cantidad_nuevos }}</span>
+        <span class="admin-stat-label">Nuevos</span>
+      </article>
+      <article class="admin-stat admin-stat--pendiente">
+        <span class="admin-stat-numero">{{ cantidad_por_atender }}</span>
+        <span class="admin-stat-label">Por atender</span>
+      </article>
+      <article class="admin-stat admin-stat--ok">
+        <span class="admin-stat-numero">{{ cantidad_atendidos }}</span>
+        <span class="admin-stat-label">Atendidos</span>
+      </article>
+    </div>
+
+    <div class="admin-acciones admin-acciones--secciones">
+      <a class="boton boton--primario" href="#nuevos">Pedidos nuevos ({{ cantidad_nuevos }})</a>
+      <a class="boton boton--fantasma" href="#por-atender">Por atender ({{ cantidad_por_atender }})</a>
+      <a class="boton boton--fantasma" href="#atendidos">Atendidos ({{ cantidad_atendidos }})</a>
+    </div>
+
+    {% macro tabla_pedidos(lista, mensaje_vacio) %}
+      {% if lista %}
+        <div class="tabla-envoltura">
+          <table class="tabla-pedidos">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Contacto</th>
+                <th>Mueble</th>
+                <th>Cant.</th>
+                <th>Total</th>
+                <th>Estado y acción</th>
+                <th>Mensaje</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for pedido in lista %}
+                <tr>
+                  <td><strong>#{{ pedido.id }}</strong></td>
+                  <td class="tabla-fecha">{{ pedido.creado_en.strftime('%d/%m/%Y') }}<br><span>{{ pedido.creado_en.strftime('%H:%M') }}</span></td>
+                  <td>{{ pedido.nombre_cliente }}<br><span class="tabla-ciudad">{{ pedido.ciudad }}</span></td>
+                  <td>
+                    <a href="tel:{{ pedido.telefono }}">{{ pedido.telefono }}</a>
+                    {% if pedido.email %}<br><a href="mailto:{{ pedido.email }}">{{ pedido.email }}</a>{% endif %}
+                  </td>
+                  <td>{{ pedido.producto_nombre }}</td>
+                  <td>{{ pedido.cantidad }}</td>
+                  <td><strong>{{ pedido.total|precio }}</strong></td>
+                  <td>
+                    {% if pedido.estado == 'nuevo' %}
+                      <span class="estado estado--nuevo">Nuevo</span>
+                      <form method="post" action="{{ url_for('confirmar_pedido', pedido_id=pedido.id) }}">
+                        <button class="boton-estado boton-estado--confirmar" type="submit">Confirmar pedido</button>
+                      </form>
+                    {% elif pedido.estado == 'por_atender' %}
+                      <span class="estado estado--por_atender">Por atender</span>
+                      <form method="post" action="{{ url_for('atender_pedido', pedido_id=pedido.id) }}">
+                        <button class="boton-estado boton-estado--atender" type="submit"
+                                data-whatsapp="{{ url_whatsapp(pedido) or '' }}">Marcar atendido</button>
+                      </form>
+                    {% else %}
+                      <span class="estado estado--atendido">Atendido</span>
+                      {% if url_whatsapp(pedido) %}
+                        <a class="boton-estado boton-estado--whatsapp" href="{{ url_whatsapp(pedido) }}"
+                           target="_blank" rel="noopener">Avisar por WhatsApp</a>
+                      {% endif %}
+                    {% endif %}
+                  </td>
+                  <td class="tabla-mensaje">{{ pedido.mensaje or '—' }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="vacio vacio--seccion">
+          <p>{{ mensaje_vacio }}</p>
+        </div>
+      {% endif %}
+    {% endmacro %}
+
+    <section class="admin-seccion" id="nuevos">
+      <header class="admin-seccion-cabecera">
+        <div>
+          <h2>Pedidos nuevos</h2>
+          <p>Revisa el pedido y pulsa <strong>Confirmar pedido</strong> para pasarlo a «Por atender».</p>
+        </div>
+      </header>
+      {{ tabla_pedidos(nuevos, 'No hay pedidos nuevos por confirmar.') }}
+    </section>
+
+    <section class="admin-seccion" id="por-atender">
+      <header class="admin-seccion-cabecera">
+        <div>
+          <h2>Pedidos por atender</h2>
+          <p>Selecciona al cliente de la fila y pulsa <strong>Marcar atendido</strong> para moverlo a «Atendidos».</p>
+        </div>
+      </header>
+      {{ tabla_pedidos(por_atender, 'No hay pedidos por atender.') }}
+    </section>
+
+    <section class="admin-seccion" id="atendidos">
+      <header class="admin-seccion-cabecera">
+        <div>
+          <h2>Pedidos atendidos</h2>
+          <p>Aquí quedan los pedidos que ya terminaste.</p>
+        </div>
+      </header>
+      {{ tabla_pedidos(atendidos, 'Todavía no hay pedidos atendidos.') }}
+    </section>
+  </div>
+</section>
+{% endblock %}

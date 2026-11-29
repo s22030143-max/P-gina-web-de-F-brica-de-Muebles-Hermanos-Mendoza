@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Cama infantil de madera con cabecero en forma de casita">
+  <defs>
+    <linearGradient id="bgInfantil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f1e6"/>
+      <stop offset="1" stop-color="#eee4d3"/>
+    </linearGradient>
+    <linearGradient id="maderaInfantil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c98a4b"/>
+      <stop offset=".6" stop-color="#b9713c"/>
+      <stop offset="1" stop-color="#9a6438"/>
+    </linearGradient>
+    <linearGradient id="mantaInfantil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9b79a"/>
+      <stop offset="1" stop-color="#8fa17f"/>
+    </linearGradient>
+    <filter id="sombraInfantil" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#3a2a1e" flood-opacity=".18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bgInfantil)"/>
+  <circle cx="400" cy="280" r="240" fill="#f3e6d4"/>
+  <path d="M190 500V300a210 210 0 0 1 420 0v200" fill="#eef0e3" opacity=".85"/>
+  <path d="M190 500V300a210 210 0 0 1 420 0v200" fill="none" stroke="#d9dcc9" stroke-width="2"/>
+  <rect y="500" width="800" height="100" fill="#e3cdae"/>
+  <ellipse cx="400" cy="522" rx="290" ry="22" fill="#3a2a1e" opacity=".1"/>
+
+  <!-- Estrellas -->
+  <g fill="#d9a05b">
+    <path d="M300 190l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+    <path d="M510 160l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+    <path d="M545 245l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>
+  </g>
+
+  <!-- Cabecero casita -->
+  <g filter="url(#sombraInfantil)">
+    <path d="M230 240L400 112l170 128z" fill="#b9713c" stroke="#8b5a2b" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="252" y="236" width="296" height="190" rx="6" fill="url(#maderaInfantil)" stroke="#8b5a2b" stroke-width="5"/>
+    <circle cx="400" cy="300" r="34" fill="#fbf6ee" stroke="#8b5a2b" stroke-width="5"/>
+    <path d="M400 266v68M366 300h68" stroke="#8b5a2b" stroke-width="4"/>
+    <rect x="306" y="356" width="52" height="42" rx="4" fill="#fbf6ee" stroke="#8b5a2b" stroke-width="4"/>
+    <rect x="442" y="356" width="52" height="42" rx="4" fill="#fbf6ee" stroke="#8b5a2b" stroke-width="4"/>
+    <path d="M306 372h52M442 372h52" stroke="#c9ac8b" stroke-width="3"/>
+  </g>
+
+  <!-- Cama -->
+  <g filter="url(#sombraInfantil)">
+    <rect x="200" y="430" width="400" height="38" rx="6" fill="#8b5a2b"/>
+    <rect x="216" y="388" width="368" height="50" rx="14" fill="#fbf6ee"/>
+    <path d="M216 402h368v22a14 14 0 0 1-14 14H230a14 14 0 0 1-14-14z" fill="url(#mantaInfantil)"/>
+    <path d="M216 410h368" stroke="#7d8f6d" stroke-width="3" opacity=".6"/>
+    <rect x="246" y="360" width="120" height="42" rx="14" fill="#fffdf9"/>
+    <path d="M306 360v40" stroke="#e2d2bd" stroke-width="3"/>
+    <rect x="206" y="468" width="22" height="40" rx="4" fill="#6b3f23"/>
+    <rect x="572" y="468" width="22" height="40" rx="4" fill="#6b3f23"/>
+  </g>
+
+  <!-- Mesita y lámpara -->
+  <g>
+    <rect x="94" y="406" width="72" height="96" rx="6" fill="#9a6438"/>
+    <rect x="104" y="418" width="52" height="28" rx="3" fill="none" stroke="#6b3f23" stroke-width="2.5"/>
+    <circle cx="130" cy="462" r="4" fill="#3a2a1e"/>
+    <rect x="86" y="396" width="88" height="12" rx="4" fill="#b9713c"/>
+    <path d="M118 396v-38h24v38" fill="#e3b77d" stroke="#8b5a2b" stroke-width="4"/>
+    <rect x="108" y="350" width="44" height="10" rx="4" fill="#d9a05b"/>
+  </g>
+
+  <!-- Cesta de juguetes y osito -->
+  <g>
+    <ellipse cx="664" cy="498" rx="58" ry="12" fill="#3a2a1e" opacity=".12"/>
+    <path d="M612 436h104l-10 62h-84z" fill="#c98a4b" stroke="#8b5a2b" stroke-width="4"/>
+    <path d="M616 456h96M620 476h88" stroke="#8b5a2b" stroke-width="3" opacity=".6"/>
+
+    <circle cx="664" cy="384" r="24" fill="#b9713c"/>
+    <circle cx="646" cy="368" r="9" fill="#b9713c"/>
+    <circle cx="682" cy="368" r="9" fill="#b9713c"/>
+    <circle cx="646" cy="368" r="4" fill="#e8d5bd"/>
+    <circle cx="682" cy="368" r="4" fill="#e8d5bd"/>
+    <ellipse cx="664" cy="388" rx="12" ry="9" fill="#e8d5bd"/>
+    <circle cx="656" cy="380" r="2.5" fill="#2a1c12"/>
+    <circle cx="672" cy="380" r="2.5" fill="#2a1c12"/>
+    <ellipse cx="664" cy="390" rx="3" ry="2" fill="#2a1c12"/>
+    <ellipse cx="664" cy="432" rx="30" ry="34" fill="#b9713c"/>
+    <ellipse cx="664" cy="438" rx="18" ry="22" fill="#e8d5bd"/>
+    <circle cx="636" cy="422" r="11" fill="#b9713c"/>
+    <circle cx="692" cy="422" r="11" fill="#b9713c"/>
+    <ellipse cx="646" cy="466" rx="12" ry="9" fill="#b9713c"/>
+    <ellipse cx="682" cy="466" rx="12" ry="9" fill="#b9713c"/>
+  </g>
+
+  <!-- Alfombra -->
+  <ellipse cx="400" cy="520" rx="260" ry="18" fill="#d9c7a8" opacity=".7"/>
+</svg>

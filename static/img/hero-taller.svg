@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 980" role="img" aria-label="Taller de carpintería con herramientas, ventana y banco de trabajo">
+  <defs>
+    <linearGradient id="paredHero" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6ecdd"/>
+      <stop offset="1" stop-color="#efdfc9"/>
+    </linearGradient>
+    <linearGradient id="cieloHero" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbe6bd"/>
+      <stop offset="1" stop-color="#f3c987"/>
+    </linearGradient>
+    <linearGradient id="maderaHero" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b97a45"/>
+      <stop offset=".5" stop-color="#9a6438"/>
+      <stop offset="1" stop-color="#7a4a2b"/>
+    </linearGradient>
+    <linearGradient id="maderaOscuraHero" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a4a2b"/>
+      <stop offset="1" stop-color="#5e361e"/>
+    </linearGradient>
+    <pattern id="agujerosHero" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2" fill="#d6bd9f"/>
+    </pattern>
+    <clipPath id="ventanaHero">
+      <path d="M430 470V235a145 145 0 0 1 290 0v235z"/>
+    </clipPath>
+    <filter id="sombraHero" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#3a2a1e" flood-opacity=".18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="980" fill="url(#paredHero)"/>
+
+  <!-- Ventana -->
+  <path d="M430 470V235a145 145 0 0 1 290 0v235z" fill="url(#cieloHero)"/>
+  <g clip-path="url(#ventanaHero)">
+    <path d="M420 440q70-70 140-10t170-30v100H420z" fill="#cdbd93" opacity=".55"/>
+    <path d="M470 410q40-60 80 0z" fill="#a8b38a" opacity=".65"/>
+    <circle cx="640" cy="330" r="34" fill="#f9e8c4" opacity=".8"/>
+  </g>
+  <path d="M430 470V235a145 145 0 0 1 290 0v235" fill="none" stroke="#8b5a2b" stroke-width="14"/>
+  <path d="M575 92v378M432 300h286M432 390h286" stroke="#8b5a2b" stroke-width="8"/>
+  <path d="M430 470h290v10H430z" fill="#6b3f23"/>
+
+  <!-- Rayos de luz -->
+  <path d="M450 480L330 930h440L730 480z" fill="#f8d9a8" opacity=".14"/>
+
+  <!-- Suelo -->
+  <rect y="800" width="800" height="180" fill="#e0c9a8"/>
+  <path d="M0 800h800" stroke="#cbb08c" stroke-width="2"/>
+
+  <!-- Tablones apoyados -->
+  <g>
+    <path d="M18 930L64 620l34 6-30 304z" fill="#7a4a2b"/>
+    <path d="M58 930L104 632l28 6-32 292z" fill="#9a6438"/>
+    <path d="M100 930l34-260 24 6-32 254z" fill="#b97a45"/>
+    <path d="M70 660l10 250M112 672l-8 238" stroke="#5e361e" stroke-width="2" opacity=".35"/>
+  </g>
+
+  <!-- Panel de herramientas -->
+  <g filter="url(#sombraHero)">
+    <rect x="58" y="140" width="312" height="320" rx="18" fill="#e8d5bd" stroke="#d3b995" stroke-width="4"/>
+    <rect x="58" y="140" width="312" height="320" rx="18" fill="url(#agujerosHero)" opacity=".75"/>
+  </g>
+
+  <!-- Serrucho -->
+  <g transform="rotate(-8 150 230)">
+    <path d="M110 200h128l-18 46H110z" fill="#cfc6b8" stroke="#8d8375" stroke-width="3"/>
+    <path d="M110 200l-2 46h18l10-46z" fill="#8b5a2b"/>
+    <path d="M112 210h118" stroke="#a99f90" stroke-width="2"/>
+    <circle cx="120" cy="222" r="4" fill="#5e361e"/>
+  </g>
+
+  <!-- Martillo -->
+  <g transform="rotate(14 300 250)">
+    <rect x="294" y="206" width="12" height="104" rx="5" fill="#a9713f"/>
+    <rect x="270" y="188" width="60" height="26" rx="6" fill="#6b6a64"/>
+    <rect x="270" y="196" width="60" height="6" rx="3" fill="#8d8b83"/>
+  </g>
+
+  <!-- Escuadra -->
+  <path d="M120 320h80v16h-64v70h-16z" fill="none" stroke="#b9713c" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Cinceles -->
+  <g>
+    <rect x="250" y="318" width="12" height="86" rx="4" fill="#a9713f"/>
+    <path d="M250 404h12l-6 22z" fill="#8d8b83"/>
+    <rect x="272" y="308" width="12" height="96" rx="4" fill="#8b5a2b"/>
+    <path d="M272 404h12l-6 22z" fill="#8d8b83"/>
+    <rect x="294" y="322" width="12" height="82" rx="4" fill="#b97a45"/>
+    <path d="M294 404h12l-6 22z" fill="#8d8b83"/>
+    <rect x="238" y="398" width="82" height="10" rx="4" fill="#6b3f23"/>
+  </g>
+
+  <!-- Delantal -->
+  <g>
+    <path d="M96 350c22-12 58-12 80 0l-8 96H104z" fill="#d9c7a8"/>
+    <path d="M112 350c0-18 12-30 24-30s24 12 24 30" fill="none" stroke="#b9a483" stroke-width="5"/>
+    <rect x="112" y="386" width="48" height="34" rx="4" fill="#c9b491"/>
+    <path d="M110 446h56" stroke="#b9a483" stroke-width="3"/>
+  </g>
+
+  <!-- Lámpara -->
+  <line x1="400" y1="0" x2="400" y2="238" stroke="#3a2a1e" stroke-width="4"/>
+  <path d="M346 238h108l-26 70h-56z" fill="#b9713c" stroke="#8b5a2b" stroke-width="4"/>
+  <ellipse cx="400" cy="308" rx="28" ry="8" fill="#f0c78b"/>
+  <circle cx="400" cy="340" r="70" fill="#f8d9a8" opacity=".18"/>
+
+  <!-- Banco de trabajo -->
+  <g filter="url(#sombraHero)">
+    <rect x="30" y="640" width="740" height="36" rx="7" fill="url(#maderaHero)"/>
+    <rect x="50" y="676" width="700" height="18" rx="4" fill="#6b3f23"/>
+    <rect x="90" y="694" width="26" height="238" rx="4" fill="#7a4a2b"/>
+    <rect x="660" y="694" width="26" height="238" rx="4" fill="#7a4a2b"/>
+    <rect x="100" y="850" width="576" height="14" rx="4" fill="#6b3f23"/>
+  </g>
+
+  <!-- Silla en proceso -->
+  <g>
+    <rect x="466" y="432" width="16" height="190" rx="7" fill="#8b5a2b"/>
+    <rect x="586" y="432" width="16" height="190" rx="7" fill="#8b5a2b"/>
+    <path d="M466 442q60-32 136 0" fill="none" stroke="#a9713f" stroke-width="18" stroke-linecap="round"/>
+    <rect x="510" y="460" width="10" height="140" rx="4" fill="#b97a45"/>
+    <rect x="548" y="458" width="10" height="142" rx="4" fill="#b97a45"/>
+    <path d="M452 620h164l-12 26H464z" fill="#c98a4b"/>
+    <path d="M470 646l-8 34M598 646l8 34" stroke="#6b3f23" stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <!-- Tabla con sargentos -->
+  <g>
+    <rect x="72" y="612" width="300" height="28" rx="5" fill="#c98a4b"/>
+    <path d="M92 626h250M120 632h190" stroke="#8b5a2b" stroke-width="2" opacity=".5"/>
+    <rect x="78" y="598" width="18" height="42" rx="4" fill="#6b6a64"/>
+    <rect x="68" y="612" width="38" height="12" rx="3" fill="#8d8b83"/>
+    <rect x="342" y="598" width="18" height="42" rx="4" fill="#6b6a64"/>
+    <rect x="332" y="612" width="38" height="12" rx="3" fill="#8d8b83"/>
+  </g>
+
+  <!-- Caja de herramientas -->
+  <g>
+    <rect x="590" y="586" width="126" height="54" rx="5" fill="#6b3f23"/>
+    <rect x="590" y="586" width="126" height="12" rx="4" fill="#8b5a2b"/>
+    <path d="M626 586v-18h54v18" fill="none" stroke="#8b5a2b" stroke-width="7"/>
+    <rect x="614" y="606" width="78" height="6" rx="3" fill="#4c2a16" opacity=".6"/>
+  </g>
+
+  <!-- Virutas -->
+  <g fill="none" stroke="#d9a05b" stroke-width="5" stroke-linecap="round">
+    <path d="M388 640c14-16 34-12 32 2s-24 12-22-2 22-18 34-6"/>
+    <path d="M424 646c10-12 24-8 22 2s-18 8-16-2 16-12 24-4"/>
+    <path d="M356 650c8-10 18-6 16 2s-14 6-12-2 12-10 18-4"/>
+  </g>
+
+  <!-- Planta -->
+  <g>
+    <path d="M712 862c-6-44 14-72 34-90M718 864c22-30 50-40 66-42" fill="none" stroke="#5f6f52" stroke-width="6" stroke-linecap="round"/>
+    <path d="M700 862h54l-9 62h-36z" fill="#c98a4b"/>
+    <rect x="694" y="854" width="66" height="12" rx="5" fill="#d9a05b"/>
+  </g>
+
+  <!-- Polvo en el aire -->
+  <g fill="#f8d9a8">
+    <circle cx="360" cy="500" r="3" opacity=".7"/>
+    <circle cx="690" cy="560" r="2.5" opacity=".6"/>
+    <circle cx="520" cy="380" r="2" opacity=".6"/>
+    <circle cx="300" cy="580" r="2.5" opacity=".5"/>
+    <circle cx="640" cy="470" r="2" opacity=".5"/>
+  </g>
+</svg>

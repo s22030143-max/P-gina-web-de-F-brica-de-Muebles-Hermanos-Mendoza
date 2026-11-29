@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% from "_colores_form.html" import campos_colores %}
+
+{% block titulo %}Editar modelo · Hermanos Mendoza{% endblock %}
+
+{% block contenido %}
+<section class="admin">
+  <div class="contenedor admin-formulario-contenedor">
+    <div class="admin-cabecera">
+      <div>
+        <p class="etiqueta">Panel</p>
+        <h1>Editar modelo</h1>
+        <p class="admin-descripcion">Cambia nombre, descripción, precio, categoría, colores o foto de «{{ producto.nombre }}». Deja la foto vacía para conservar la actual.</p>
+      </div>
+    </div>
+
+    <form class="admin-formulario" method="post" enctype="multipart/form-data">
+      <div class="admin-imagen-actual">
+        <img src="{{ url_for('imagen', nombre=producto.imagen) }}" alt="{{ producto.nombre }}">
+        <div>
+          <strong>Imagen actual</strong>
+          <p>{{ producto.imagen }}</p>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="nombre">Nombre del mueble</label>
+        <input id="nombre" name="nombre" type="text" value="{{ form.get('nombre', producto.nombre) }}" required>
+      </div>
+
+      <div class="campo">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion" rows="3" required>{{ form.get('descripcion', producto.descripcion) }}</textarea>
+      </div>
+
+      <div class="admin-formulario-fila">
+        <div class="campo">
+          <label for="precio">Precio</label>
+          <input id="precio" name="precio" type="number" min="1" step="1"
+                 value="{{ form.get('precio', producto.precio) }}" required>
+        </div>
+        <div class="campo">
+          <label for="categoria">Categoría</label>
+          <input id="categoria" name="categoria" type="text" list="categorias"
+                 value="{{ form.get('categoria', producto.categoria) }}" required>
+          <datalist id="categorias">
+            {% for categoria in categorias %}
+              <option value="{{ categoria }}"></option>
+            {% endfor %}
+          </datalist>
+        </div>
+      </div>
+
+      {{ campos_colores(colores_form) }}
+
+      <div class="campo">
+        <label for="imagen">Cambiar foto (opcional)</label>
+        <input id="imagen" name="imagen" type="file" accept=".png,.jpg,.jpeg,.webp,.svg">
+      </div>
+
+      <label class="casilla">
+        <input type="checkbox" name="destacado" value="1"
+               {% if form.get('destacado') or (not form and producto.destacado) %}checked{% endif %}>
+        Mostrar en «Nuevos modelos»
+      </label>
+
+      <div class="admin-formulario-acciones">
+        <button class="boton boton--oscuro" type="submit">Guardar cambios</button>
+        <a class="boton boton--fantasma" href="{{ url_for('admin_modelos') }}">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

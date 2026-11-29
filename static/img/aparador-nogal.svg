@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Aparador de madera de nogal con puertas corredizas">
+  <defs>
+    <linearGradient id="bgAparador" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f1e6"/>
+      <stop offset="1" stop-color="#eddfcc"/>
+    </linearGradient>
+    <linearGradient id="maderaAparador" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7a4a2b"/>
+      <stop offset=".5" stop-color="#8b5a2b"/>
+      <stop offset="1" stop-color="#6b3f23"/>
+    </linearGradient>
+    <linearGradient id="puertaAparador" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a6438"/>
+      <stop offset="1" stop-color="#7a4a2b"/>
+    </linearGradient>
+    <filter id="sombraAparador" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#3a2a1e" flood-opacity=".18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bgAparador)"/>
+  <circle cx="400" cy="290" r="235" fill="#f3e6d4"/>
+  <path d="M215 500V295a185 185 0 0 1 370 0v205" fill="#fbf6ee" opacity=".78"/>
+  <path d="M215 500V295a185 185 0 0 1 370 0v205" fill="none" stroke="#e2cdb1" stroke-width="2"/>
+  <rect y="492" width="800" height="108" fill="#e3cdae"/>
+  <ellipse cx="400" cy="522" rx="260" ry="22" fill="#3a2a1e" opacity=".1"/>
+
+  <!-- Espejo -->
+  <circle cx="400" cy="190" r="62" fill="#e8dccb" stroke="#8b5a2b" stroke-width="8"/>
+  <path d="M360 210q40-30 80 0" fill="none" stroke="#c9b69c" stroke-width="3" opacity=".7"/>
+
+  <!-- Aparador -->
+  <g filter="url(#sombraAparador)">
+    <rect x="190" y="300" width="420" height="164" rx="6" fill="url(#maderaAparador)"/>
+    <rect x="178" y="286" width="444" height="18" rx="5" fill="#5e361e"/>
+
+    <!-- Puertas -->
+    <rect x="204" y="316" width="96" height="132" rx="3" fill="url(#puertaAparador)" stroke="#5e361e" stroke-width="2.5"/>
+    <rect x="302" y="316" width="96" height="132" rx="3" fill="url(#puertaAparador)" stroke="#5e361e" stroke-width="2.5"/>
+    <rect x="400" y="316" width="96" height="132" rx="3" fill="url(#puertaAparador)" stroke="#5e361e" stroke-width="2.5"/>
+    <rect x="498" y="316" width="96" height="132" rx="3" fill="url(#puertaAparador)" stroke="#5e361e" stroke-width="2.5"/>
+
+    <rect x="218" y="330" width="68" height="104" rx="2" fill="none" stroke="#5e361e" stroke-width="2" opacity=".55"/>
+    <rect x="316" y="330" width="68" height="104" rx="2" fill="none" stroke="#5e361e" stroke-width="2" opacity=".55"/>
+    <rect x="414" y="330" width="68" height="104" rx="2" fill="none" stroke="#5e361e" stroke-width="2" opacity=".55"/>
+    <rect x="512" y="330" width="68" height="104" rx="2" fill="none" stroke="#5e361e" stroke-width="2" opacity=".55"/>
+
+    <!-- Tiradores -->
+    <rect x="286" y="374" width="5" height="24" rx="2.5" fill="#2a1c12"/>
+    <rect x="316" y="374" width="5" height="24" rx="2.5" fill="#2a1c12"/>
+    <rect x="486" y="374" width="5" height="24" rx="2.5" fill="#2a1c12"/>
+    <rect x="516" y="374" width="5" height="24" rx="2.5" fill="#2a1c12"/>
+
+    <!-- Patas -->
+    <path d="M214 464l-10 44h18l10-44z" fill="#54301a"/>
+    <path d="M586 464l10 44h-18l-10-44z" fill="#54301a"/>
+    <path d="M300 464l-4 34h14l4-34z" fill="#54301a" opacity=".8"/>
+    <path d="M500 464l4 34h-14l-4-34z" fill="#54301a" opacity=".8"/>
+  </g>
+
+  <!-- Decoración superior -->
+  <g>
+    <path d="M250 286c-8-30 0-52 10-66M256 288c12-22 30-34 44-38" fill="none" stroke="#5f6f52" stroke-width="4" stroke-linecap="round"/>
+    <path d="M244 286h30l-5 0h-20z" fill="#c98a4b"/>
+    <rect x="242" y="278" width="34" height="10" rx="4" fill="#d9a05b"/>
+
+    <rect x="366" y="266" width="60" height="9" rx="2" fill="#8b5a2b"/>
+    <rect x="372" y="257" width="50" height="9" rx="2" fill="#c98a4b"/>
+    <rect x="362" y="248" width="54" height="9" rx="2" fill="#5f6f52"/>
+
+    <ellipse cx="510" cy="280" rx="30" ry="8" fill="#e8d5bd"/>
+    <path d="M482 280q28 14 56 0" fill="none" stroke="#c9ac8b" stroke-width="4"/>
+  </g>
+</svg>

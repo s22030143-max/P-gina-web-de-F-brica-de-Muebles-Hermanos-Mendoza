@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block titulo %}Hacer un pedido · Fábrica de Muebles Hermanos Mendoza{% endblock %}
+{% block descripcion %}Haz tu pedido de muebles artesanales. Cuéntanos qué mueble necesitas, tus medidas y tus datos de contacto.{% endblock %}
+
+{% block contenido %}
+{% if confirmado %}
+<section class="confirmacion">
+  <div class="contenedor confirmacion-caja" data-reveal>
+    <div class="confirmacion-icono" aria-hidden="true">✓</div>
+    <p class="etiqueta">Pedido recibido</p>
+    <h1>¡Gracias, {{ confirmado.nombre_cliente }}!</h1>
+    <p class="confirmacion-texto">
+      Tu pedido <strong>#{{ confirmado.id }}</strong> quedó guardado. Nos pondremos
+      en contacto al <strong>{{ confirmado.telefono }}</strong> para confirmar
+      detalles, cotización y entrega.
+    </p>
+
+    <dl class="confirmacion-datos">
+      <div>
+        <dt>Mueble</dt>
+        <dd>{{ confirmado.producto_nombre }}</dd>
+      </div>
+      <div>
+        <dt>Cantidad</dt>
+        <dd>{{ confirmado.cantidad }}</dd>
+      </div>
+      <div>
+        <dt>Estado de tu pedido</dt>
+        <dd><span class="estado-pedido estado-pedido--{{ confirmado.estado }}">{{ estado_texto }}</span></dd>
+      </div>
+      <div>
+        <dt>Total de referencia</dt>
+        <dd>{{ confirmado.total|precio }}</dd>
+      </div>
+      <div>
+        <dt>Entrega en</dt>
+        <dd>{{ confirmado.ciudad }}</dd>
+      </div>
+    </dl>
+
+    {% if confirmado.mensaje %}
+      <div class="confirmacion-mensaje">
+        <strong>Tu mensaje</strong>
+        <p>{{ confirmado.mensaje }}</p>
+      </div>
+    {% endif %}
+
+    {% if confirmado.estado == 'atendido' %}
+      <div class="confirmacion-lista">
+        <strong>Aviso listo</strong>
+        <p>Tu pedido está listo. Cuando el administrador te envíe el aviso por WhatsApp, recibirás el mensaje al <strong>{{ confirmado.telefono }}</strong>.</p>
+        {% if enlace_whatsapp %}
+          <a class="boton boton--whatsapp" href="{{ enlace_whatsapp }}" target="_blank" rel="noopener">Abrir aviso en WhatsApp</a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="confirmacion-acciones">
+      <a class="boton boton--primario" href="{{ url_for('catalogo') }}">Seguir viendo el catálogo</a>
+      <a class="boton boton--fantasma" href="{{ url_for('pedido', nuevo=1) }}">Hacer otro pedido</a>
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="pagina-cabecera pagina-cabecera--pedido">
+  <div class="contenedor">
+    <p class="etiqueta">Pedidos</p>
+    <h1>Cuéntanos qué mueble<br><em>necesitas.</em></h1>
+    <p class="pagina-descripcion">
+      Completa el formulario y guardaremos tu pedido. Después te contactamos para
+      confirmar medidas, madera, acabado y forma de entrega.
+    </p>
+  </div>
+</section>
+
+<section class="seccion seccion--sin-espacio">
+  <div class="contenedor pedido-grid">
+    <form class="formulario-pedido" method="post" action="{{ url_for('pedido') }}" data-reveal>
+      <fieldset class="form-bloque">
+        <legend><span class="form-numero">1</span> Elige tu mueble</legend>
+        <div class="campo">
+          <label for="producto_id">Mueble</label>
+          <select id="producto_id" name="producto_id" required>
+            <option value="">— Selecciona un mueble —</option>
+            {% for producto in productos %}
+              <option
+                value="{{ producto.id }}"
+                data-precio="{{ producto.precio }}"
+                data-nombre="{{ producto.nombre }}"
+                data-categoria="{{ producto.categoria }}"
+                data-imagen="{{ url_for('imagen', nombre=producto.imagen) }}"
+                {% if producto_seleccionado == producto.id %}selected{% endif %}
+              >{{ producto.nombre }} — {{ producto.precio|precio }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="campo campo--mitad">
+          <label for="cantidad">Cantidad</label>
+          <input id="cantidad" name="cantidad" type="number" min="1" max="20" value="{{ form.get('cantidad', 1) }}" required>
+        </div>
+        <p class="campo-ayuda">¿Necesitas varias piezas o un mueble que no está en el catálogo? Escríbelo en los detalles.</p>
+      </fieldset>
+
+      <fieldset class="form-bloque">
+        <legend><span class="form-numero">2</span> Tus datos</legend>
+        <div class="campos-dobles">
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" value="{{ form.get('nombre', '') }}" required>
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono / WhatsApp</label>
+            <input id="telefono" name="telefono" type="tel" placeholder="+00 000 000 000" autocomplete="tel" value="{{ form.get('telefono', '') }}" required>
+          </div>
+          <div class="campo">
+            <label for="email">Correo electrónico <span>(opcional)</span></label>
+            <input id="email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" value="{{ form.get('email', '') }}">
+          </div>
+          <div class="campo">
+            <label for="ciudad">Ciudad / zona de entrega</label>
+            <input id="ciudad" name="ciudad" type="text" placeholder="Ciudad o barrio" autocomplete="address-level2" value="{{ form.get('ciudad', '') }}" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="form-bloque">
+        <legend><span class="form-numero">3</span> Detalles del pedido</legend>
+        <div class="campo">
+          <label for="mensaje">Medidas, madera, color o cualquier detalle <span>(opcional)</span></label>
+          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Ej.: la mesa la necesito de 2 metros, en tono natural…">{{ form.get('mensaje', '') }}</textarea>
+        </div>
+      </fieldset>
+
+      <button class="boton boton--primario boton--bloque" type="submit">Enviar pedido</button>
+      <p class="formulario-nota">Al enviar, tu pedido queda guardado y te contactamos para confirmar la cotización. Sin compromiso.</p>
+    </form>
+
+    <aside class="resumen" data-reveal style="--retraso: .1s">
+      <h2>Resumen del pedido</h2>
+
+      <div class="resumen-producto">
+        <div class="resumen-imagen" id="resumen-imagen">
+          <img id="resumen-img" src="" alt="" hidden>
+          <span id="resumen-imagen-texto">Elige un mueble</span>
+        </div>
+        <div>
+          <p class="resumen-nombre" id="resumen-nombre">Sin seleccionar</p>
+          <p class="resumen-categoria" id="resumen-categoria">—</p>
+        </div>
+      </div>
+
+      <dl class="resumen-datos">
+        <div>
+          <dt>Precio unitario</dt>
+          <dd id="resumen-unitario">—</dd>
+        </div>
+        <div>
+          <dt>Cantidad</dt>
+          <dd id="resumen-cantidad">1</dd>
+        </div>
+        <div>
+          <dt>Estado de tu pedido</dt>
+          <dd id="resumen-estado">{{ estado_texto }}</dd>
+        </div>
+        <div class="resumen-total">
+          <dt>Total de referencia</dt>
+          <dd id="resumen-total">—</dd>
+        </div>
+      </dl>
+
+      <p class="resumen-nota">
+        Los precios son de referencia. La cotización final se ajusta según medidas,
+        tipo de madera y acabado.
+      </p>
+
+      <ul class="resumen-ventajas">
+        <li>Atención directa con la empresa</li>
+        <li>Muebles a medida sin costo adicional de diseño</li>
+        <li>Coordinamos la entrega contigo</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

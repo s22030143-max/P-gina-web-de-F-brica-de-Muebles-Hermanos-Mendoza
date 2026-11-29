@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_colores_form.html" import campos_colores %}
+
+{% block titulo %}Agregar modelo · Hermanos Mendoza{% endblock %}
+
+{% block contenido %}
+<section class="admin">
+  <div class="contenedor admin-formulario-contenedor">
+    <div class="admin-cabecera">
+      <div>
+        <p class="etiqueta">Panel</p>
+        <h1>Agregar modelo nuevo</h1>
+        <p class="admin-descripcion">Completa los datos, al menos 3 colores diferentes y sube una foto del mueble. La imagen debe ser PNG, JPG, WEBP o SVG.</p>
+      </div>
+    </div>
+
+    <form class="admin-formulario" method="post" enctype="multipart/form-data">
+      <div class="campo">
+        <label for="nombre">Nombre del mueble</label>
+        <input id="nombre" name="nombre" type="text" value="{{ form.get('nombre', '') }}"
+               placeholder="Ej. Mesa de comedor Algarrobo" required>
+      </div>
+
+      <div class="campo">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion" rows="3"
+                  placeholder="Cuenta brevemente cómo es el mueble" required>{{ form.get('descripcion', '') }}</textarea>
+      </div>
+
+      <div class="admin-formulario-fila">
+        <div class="campo">
+          <label for="precio">Precio</label>
+          <input id="precio" name="precio" type="number" min="1" step="1"
+                 value="{{ form.get('precio', '') }}" placeholder="Ej. 1250" required>
+        </div>
+        <div class="campo">
+          <label for="categoria">Categoría</label>
+          <input id="categoria" name="categoria" type="text" list="categorias"
+                 value="{{ form.get('categoria', '') }}" placeholder="Ej. Recámaras" required>
+          <datalist id="categorias">
+            {% for categoria in categorias %}
+              <option value="{{ categoria }}"></option>
+            {% endfor %}
+          </datalist>
+        </div>
+      </div>
+
+      {{ campos_colores(colores_form) }}
+
+      <div class="campo">
+        <label for="imagen">Foto del mueble</label>
+        <input id="imagen" name="imagen" type="file" accept=".png,.jpg,.jpeg,.webp,.svg" required>
+      </div>
+
+      <label class="casilla">
+        <input type="checkbox" name="destacado" value="1">
+        Mostrar en «Nuevos modelos»
+      </label>
+
+      <div class="admin-formulario-acciones">
+        <button class="boton boton--oscuro" type="submit">Guardar modelo</button>
+        <a class="boton boton--fantasma" href="{{ url_for('admin_modelos') }}">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block titulo %}Nueva contraseña · Hermanos Mendoza{% endblock %}
+
+{% block contenido %}
+<section class="auth">
+  <div class="auth-caja">
+    <p class="etiqueta">Nueva contraseña</p>
+    <h1>Elige tu contraseña nueva</h1>
+    <p class="auth-texto">Cuenta de <strong>{{ correo }}</strong>. Escribe la contraseña nueva dos veces para confirmarla.</p>
+
+    <form class="auth-formulario" method="post" action="{{ url_for('restablecer', token=token) }}" autocomplete="off">
+      <div class="campo">
+        <label for="clave">Contraseña nueva</label>
+        <input id="clave" name="clave" type="password" placeholder="Mínimo 6 caracteres"
+               autocomplete="new-password" required>
+      </div>
+      <div class="campo">
+        <label for="confirmar">Repite la contraseña</label>
+        <input id="confirmar" name="confirmar" type="password" placeholder="Escribe la misma contraseña"
+               autocomplete="new-password" required>
+      </div>
+      <button class="boton boton--oscuro" type="submit">Guardar contraseña</button>
+    </form>
+
+    <p class="auth-registro"><a href="{{ url_for('acceso') }}">Volver a iniciar sesión</a></p>
+  </div>
+</section>
+{% endblock %}

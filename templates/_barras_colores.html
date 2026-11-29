@@ -1,0 +1,12 @@
+{% macro barras_colores(colores, color='', color_hex='#b08a4f') %}
+{% set lista = colores|list %}
+<div class="barras-colores" aria-label="Colores disponibles">
+  {% if lista %}
+    {% for item in lista %}
+      <span class="barra-color" style="background: {{ item.hex }}" title="{{ item.nombre }}"></span>
+    {% endfor %}
+  {% else %}
+    <span class="barra-color" style="background: {{ color_hex }}" title="{{ color }}"></span>
+  {% endif %}
+</div>
+{% endmacro %}

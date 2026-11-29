@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5a1622">
+  <meta name="description" content="{% block descripcion %}Fábrica de Muebles Hermanos Mendoza: Muebles de Calidad, hechos a medida en nuestra Fabrica.{% endblock %}">
+  <title>{% block titulo %}Fábrica de Muebles Hermanos Mendoza{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <header class="cabecera" id="cabecera">
+    <nav class="nav contenedor" aria-label="Navegación principal">
+      <a class="marca" href="{{ url_for('inicio') }}">
+        <span class="marca-icono" aria-hidden="true">HM</span>
+        <span class="marca-texto">
+          <strong>Hermanos Mendoza</strong>
+          <small>Fábrica de muebles</small>
+        </span>
+      </a>
+
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-lista" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-lista" id="nav-lista">
+        <li><a href="{{ url_for('inicio') }}">Inicio</a></li>
+        {% if not usuario or usuario.rol != 'admin' %}
+          <li><a href="{{ url_for('catalogo') }}">Catálogo</a></li>
+          <li><a href="{{ url_for('inicio') }}#nosotros">Nosotros</a></li>
+          <li><a href="{{ url_for('inicio') }}#proceso">Cómo trabajamos</a></li>
+        {% endif %}
+        {% if not usuario %}
+          <li><a class="nav-acceso" href="{{ url_for('acceso') }}">Acceder</a></li>
+        {% elif usuario.rol == 'admin' %}
+          <li><a class="nav-acceso" href="{{ url_for('admin_modelos') }}">Administrar modelos</a></li>
+          <li><a class="nav-acceso" href="{{ url_for('admin_pedidos') }}">Pedidos</a></li>
+          <li><a class="nav-acceso" href="{{ url_for('admin_cambiar_clave') }}">Cambiar contraseña</a></li>
+          <li><a class="nav-acceso" href="{{ url_for('salir') }}">Salir</a></li>
+        {% else %}
+          <li><span class="nav-usuario">Hola, {{ usuario.nombre }}</span></li>
+          <li><a class="nav-acceso" href="{{ url_for('salir') }}">Salir</a></li>
+        {% endif %}
+        {% if not usuario or usuario.rol != 'admin' %}
+          <li><a class="nav-cta" href="{{ url_for('pedido') }}">Hacer un pedido</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
+
+  {% with mensajes = get_flashed_messages(with_categories=true) %}
+    {% if mensajes %}
+      <div class="contenedor avisos" role="status">
+        {% for categoria, mensaje in mensajes %}
+          <p class="aviso aviso--{{ categoria }}">{{ mensaje }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block contenido %}{% endblock %}
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-grid">
+      <div class="pie-marca">
+        <a class="marca marca--pie" href="{{ url_for('inicio') }}">
+          <span class="marca-icono" aria-hidden="true">HM</span>
+          <span class="marca-texto">
+            <strong>Hermanos Mendoza</strong>
+            <small>Fábrica de muebles</small>
+          </span>
+        </a>
+        <p>Muebles de madera hechos a mano en nuestra Fabrica.</p>
+      </div>
+
+      <div class="pie-columna">
+        <h3>Navegación</h3>
+        <ul>
+          <li><a href="{{ url_for('inicio') }}">Inicio</a></li>
+          {% if not usuario or usuario.rol != 'admin' %}
+            <li><a href="{{ url_for('catalogo') }}">Catálogo</a></li>
+            <li><a href="{{ url_for('pedido') }}">Realizar pedido</a></li>
+            <li><a href="{{ url_for('inicio') }}#nosotros">Nosotros</a></li>
+          {% else %}
+            <li><a href="{{ url_for('admin_modelos') }}">Administrar modelos</a></li>
+            <li><a href="{{ url_for('admin_pedidos') }}">Pedidos</a></li>
+            <li><a href="{{ url_for('admin_cambiar_clave') }}">Cambiar contraseña</a></li>
+            <li><a href="{{ url_for('salir') }}">Salir</a></li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <div class="pie-columna">
+        <h3>Contacto</h3>
+        <ul>
+          <li><a href="tel:+527862444204">+52 786 244 4204</a></li>
+          <li><a href="mailto:HermanosMendoza@gmail.com">HermanosMendoza@gmail.com</a></li>
+          <li>¿Dónde nos ubicamos?<br>Localidad La Cuadrilla S/N San Pedro Jacuaro,Hidalgo Mich.</li>
+        </ul>
+      </div>
+
+      <div class="pie-columna">
+        <h3>Horario</h3>
+        <ul>
+          <li>Lunes a viernes<br>8:00AM – 6:00PM</li>
+          <li>Sábados<br>8:00AM – 3:00PM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="contenedor pie-bajo">
+      <p>&copy; {{ anio_actual }} Fábrica de Muebles Hermanos Mendoza. Elegancia y estilo para tu hogar.</p>
+      {% if not usuario %}
+        <a href="{{ url_for('acceso') }}">Acceder</a>
+      {% elif usuario.rol == 'admin' %}
+        <a href="{{ url_for('admin_modelos') }}">Panel</a>
+      {% else %}
+        <a href="{{ url_for('salir') }}">Salir</a>
+      {% endif %}
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

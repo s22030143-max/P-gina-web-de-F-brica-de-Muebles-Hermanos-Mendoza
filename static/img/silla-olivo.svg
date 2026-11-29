@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Silla artesanal de madera con asiento tejido">
+  <defs>
+    <linearGradient id="bgSilla" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f1e6"/>
+      <stop offset="1" stop-color="#eddfcc"/>
+    </linearGradient>
+    <linearGradient id="maderaSilla" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a9713f"/>
+      <stop offset=".6" stop-color="#8b5a2b"/>
+      <stop offset="1" stop-color="#6b3f23"/>
+    </linearGradient>
+    <linearGradient id="asientoSilla" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3b77d"/>
+      <stop offset="1" stop-color="#c98a4b"/>
+    </linearGradient>
+    <clipPath id="clipAsiento">
+      <path d="M302 404h196l-16 42H318z"/>
+    </clipPath>
+    <filter id="sombraSilla" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="13" flood-color="#3a2a1e" flood-opacity=".18"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bgSilla)"/>
+  <circle cx="400" cy="300" r="240" fill="#f3e6d4"/>
+  <path d="M215 500V285a185 185 0 0 1 370 0v215" fill="#fbf6ee" opacity=".8"/>
+  <path d="M215 500V285a185 185 0 0 1 370 0v215" fill="none" stroke="#e2cdb1" stroke-width="2"/>
+  <rect y="490" width="800" height="110" fill="#e3cdae"/>
+  <ellipse cx="400" cy="524" rx="190" ry="20" fill="#3a2a1e" opacity=".1"/>
+
+  <!-- Silla -->
+  <g filter="url(#sombraSilla)">
+    <!-- Patas traseras -->
+    <path d="M330 430l-10 92h14l12-92z" fill="#6b3f23"/>
+    <path d="M470 430l10 92h-14l-12-92z" fill="#6b3f23"/>
+
+    <!-- Respaldo -->
+    <path d="M300 198q100-42 200 0" fill="none" stroke="url(#maderaSilla)" stroke-width="22" stroke-linecap="round"/>
+    <rect x="300" y="196" width="16" height="230" rx="8" fill="url(#maderaSilla)"/>
+    <rect x="484" y="196" width="16" height="230" rx="8" fill="url(#maderaSilla)"/>
+    <rect x="348" y="216" width="11" height="192" rx="5" fill="#9a6438"/>
+    <rect x="394" y="212" width="12" height="196" rx="6" fill="#9a6438"/>
+    <rect x="441" y="216" width="11" height="192" rx="5" fill="#9a6438"/>
+
+    <!-- Asiento -->
+    <path d="M302 404h196l-16 42H318z" fill="url(#asientoSilla)"/>
+    <g clip-path="url(#clipAsiento)" stroke="#8a5a2e" stroke-width="3" opacity=".55">
+      <path d="M292 392l214 64M292 410l214 64M292 428l214 64M292 446l214 64"/>
+      <path d="M322 392l-16 74M362 392l-10 74M402 392l-4 74M442 392l2 74M482 392l8 74"/>
+    </g>
+    <path d="M302 404h196l-16 42H318z" fill="none" stroke="#6b3f23" stroke-width="5"/>
+
+    <!-- Patas delanteras -->
+    <path d="M316 446l-8 86h15l9-86z" fill="#7a4a2b"/>
+    <path d="M484 446l8 86h-15l-9-86z" fill="#7a4a2b"/>
+
+    <!-- Travesaños -->
+    <rect x="322" y="486" width="156" height="10" rx="4" fill="#6b3f23"/>
+    <rect x="324" y="510" width="152" height="8" rx="3" fill="#6b3f23" opacity=".8"/>
+  </g>
+
+  <!-- Detalles de veta -->
+  <g fill="none" stroke="#4c2a16" stroke-width="2" opacity=".22">
+    <path d="M310 260v80M490 260v80"/>
+  </g>
+
+  <!-- Planta pequeña -->
+  <g>
+    <path d="M600 462c-2-26 12-42 24-52M606 464c14-20 34-26 46-28" fill="none" stroke="#5f6f52" stroke-width="4" stroke-linecap="round"/>
+    <path d="M594 462h32l-5 38h-22z" fill="#c98a4b"/>
+  </g>
+</svg>

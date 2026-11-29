@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block titulo %}Crear cuenta de cliente · Hermanos Mendoza{% endblock %}
+
+{% block contenido %}
+<section class="auth">
+  <div class="auth-caja">
+    <p class="etiqueta">Nueva cuenta</p>
+    <h1>Crear cuenta de cliente</h1>
+    <p class="auth-texto">Con tu cuenta podrás consultar el catálogo y hacer pedidos. No necesitas datos de facturación.</p>
+
+    <form class="auth-formulario" method="post" action="{{ url_for('registro') }}">
+      <div class="campo">
+        <label for="nombre">Tu nombre</label>
+        <input id="nombre" name="nombre" type="text" value="{{ form.get('nombre', '') }}"
+               placeholder="Nombre completo" autocomplete="name" required>
+      </div>
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" value="{{ form.get('correo', '') }}"
+               placeholder="Ingresa tu correo electronico" autocomplete="username" required>
+      </div>
+      <div class="campo">
+        <label for="clave">Contraseña</label>
+        <input id="clave" name="clave" type="password"
+               placeholder="Mínimo 6 caracteres" autocomplete="new-password" required>
+      </div>
+      <div class="campo">
+        <label for="confirmar">Confirmar contraseña</label>
+        <input id="confirmar" name="confirmar" type="password"
+               placeholder="Repite tu contraseña" autocomplete="new-password" required>
+      </div>
+      <button class="boton boton--oscuro" type="submit">Crear cuenta y entrar</button>
+    </form>
+
+    <a class="auth-volver" href="{{ url_for('acceso') }}">← Ya tengo cuenta, volver al acceso</a>
+  </div>
+</section>
+{% endblock %}

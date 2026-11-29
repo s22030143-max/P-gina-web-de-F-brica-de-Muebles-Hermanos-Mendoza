@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% from "_barras_colores.html" import barras_colores %}
+
+{% block titulo %}Catálogo · Fábrica de Muebles Hermanos Mendoza{% endblock %}
+{% block descripcion %}Catálogo de muebles artesanales de madera: comedor, cocina, recámaras, muebles infantiles, living y oficina. Elige tu pieza y haz tu pedido.{% endblock %}
+
+{% block contenido %}
+<section class="pagina-cabecera">
+  <div class="contenedor">
+    <p class="etiqueta">Nuestro catálogo</p>
+    <h1>Muebles <br><em>pensados para tu casa.</em></h1>
+    <div class="pagina-cabecera-fila">
+      <p class="pagina-descripcion">
+        {% if nuevos %}
+          Nuestros modelos más recientes, listos para pedir a medida.
+        {% else %}
+          Modelos disponibles para pedir a medida.
+        {% endif %}
+      </p>
+      {% if nuevos %}
+        <a class="boton boton--primario" href="{{ url_for('catalogo') }}">Ver todos los modelos</a>
+      {% else %}
+        <a class="boton boton--primario" href="{{ url_for('catalogo', nuevos=1) }}"><span aria-hidden="true">✦</span> Nuevos modelos</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion--sin-espacio">
+  <div class="contenedor">
+    <nav class="filtros" aria-label="Filtrar por categoría">
+      <a class="filtro {% if not categoria_actual and not nuevos %}filtro--activo{% endif %}" href="{{ url_for('catalogo') }}">Todos</a>
+      {% for categoria in categorias %}
+        <a class="filtro {% if categoria_actual == categoria %}filtro--activo{% endif %}" href="{{ url_for('catalogo', categoria=categoria) }}">{{ categoria }}</a>
+      {% endfor %}
+    </nav>
+
+    {% if productos %}
+      <div class="rejilla rejilla--3 rejilla--catalogo">
+        {% for producto in productos %}
+          <article class="producto" id="producto-{{ producto.id }}" data-reveal style="--retraso: {{ loop.index0 * 0.06 }}s">
+            <a class="producto-imagen" href="{{ url_for('pedido', producto=producto.id) }}">
+              <img src="{{ url_for('imagen', nombre=producto.imagen) }}" alt="{{ producto.nombre }}" loading="lazy" width="800" height="600">
+              <span class="producto-categoria">{{ producto.categoria }}</span>
+              {% if producto.destacado %}<span class="producto-destacado">Destacado</span>{% endif %}
+            </a>
+            <div class="producto-cuerpo">
+              <h3>{{ producto.nombre }}</h3>
+              {{ barras_colores(producto.colores, producto.color, producto.color_hex) }}
+              <p class="producto-color">
+                {% for color in producto.colores %}
+                  <span class="color-opcion">
+                    <span class="muestra-color" style="background: {{ color.hex }}"></span>
+                    {{ color.nombre }}
+                  </span>
+                {% else %}
+                  <span class="muestra-color" style="background: {{ producto.color_hex }}"></span>
+                  {{ producto.color }}
+                {% endfor %}
+              </p>
+              <p>{{ producto.descripcion }}</p>
+              <div class="producto-pie">
+                <div>
+                  <span class="precio">{{ producto.precio|precio }}</span>
+                  <span class="precio-nota">Precio de referencia</span>
+                </div>
+                <a class="boton boton--pequeno" href="{{ url_for('pedido', producto=producto.id) }}">Pedir este mueble</a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="vacio">
+        {% if nuevos %}
+          <h2>No hay modelos nuevos por ahora</h2>
+          <p>Vuelve pronto o revisa todo el catálogo.</p>
+        {% else %}
+          <h2>No hay muebles en esta categoría</h2>
+          <p>Prueba con otra categoría o revisa todo el catálogo.</p>
+        {% endif %}
+        <a class="boton boton--primario" href="{{ url_for('catalogo') }}">Ver todo</a>
+      </div>
+    {% endif %}
+
+    <p class="catalogo-nota">
+      ¿No encuentras lo que buscas? También fabricamos muebles a tu gusto
+      <a href="{{ url_for('pedido') }}">Cuéntanos tu idea →</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

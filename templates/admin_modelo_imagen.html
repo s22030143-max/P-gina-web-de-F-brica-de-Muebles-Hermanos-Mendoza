@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block titulo %}Cambiar imagen · Hermanos Mendoza{% endblock %}
+
+{% block contenido %}
+<section class="admin">
+  <div class="contenedor admin-formulario-contenedor">
+    <div class="admin-cabecera">
+      <div>
+        <p class="etiqueta">Panel</p>
+        <h1>Cambiar imagen</h1>
+        <p class="admin-descripcion">Sube una foto nueva para «{{ producto.nombre }}». La imagen debe ser PNG, JPG, WEBP o SVG.</p>
+      </div>
+    </div>
+
+    <form class="admin-formulario" method="post" enctype="multipart/form-data">
+      <div class="admin-imagen-actual">
+        <img src="{{ url_for('imagen', nombre=producto.imagen) }}" alt="{{ producto.nombre }}">
+        <div>
+          <strong>{{ producto.nombre }}</strong>
+          <p>Imagen actual: {{ producto.imagen }}</p>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="imagen">Nueva foto del mueble</label>
+        <input id="imagen" name="imagen" type="file" accept=".png,.jpg,.jpeg,.webp,.svg" required>
+      </div>
+
+      <div class="admin-formulario-acciones">
+        <button class="boton boton--oscuro" type="submit">Subir imagen</button>
+        <a class="boton boton--fantasma" href="{{ url_for('admin_modelos') }}">Cancelar</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}
