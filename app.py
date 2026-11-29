@@ -29,7 +29,7 @@ from flask import (
     url_for,
 )
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy import text
+from sqlalchemy import inspect, text
 from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 
@@ -314,7 +314,7 @@ COLORES_INICIALES = {
 
 def asegurar_columnas_producto():
     """Agrega columnas nuevas a bases de datos creadas antes de esta versión."""
-    columnas = {fila[1] for fila in db.session.execute(text("PRAGMA table_info(productos)"))}
+    columnas = {columna["name"] for columna in inspect(db.engine).get_columns("productos")}
     nuevas = {
         "color": "VARCHAR(60) DEFAULT '' NOT NULL",
         "color_hex": "VARCHAR(20) DEFAULT '#b08a4f' NOT NULL",
