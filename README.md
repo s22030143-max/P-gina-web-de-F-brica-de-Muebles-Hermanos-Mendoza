@@ -175,19 +175,28 @@ mi-pagina-web/
   `CORREO_SMTP`, `CORREO_SMTP_PUERTO`, `CORREO_USUARIO`, `CORREO_REMITENTE` y
   `CORREO_CLAVE`.
 
-## Publicar en internet
+## Publicar en internet (Render)
 
-Para que lo vean tus clientes necesitas un hosting (Render, Railway,
-PythonAnywhere, un VPS…) y, opcionalmente, un dominio.
+El proyecto está preparado para publicarse en **Render** con `render.yaml`:
 
-Antes de publicar:
+1. Sube la carpeta a un repositorio de GitHub (no incluyas `.venv`,
+   `muebles.db` ni `__pycache__`; ya están en `.gitignore`).
+2. En Render: **New → Blueprint**, elige ese repositorio y pulsa **Apply**.
+   Se crean automáticamente la web y la base PostgreSQL.
+3. En la pantalla de Render completa los valores secretos que pide:
+   `ADMIN_PASSWORD` y `CORREO_CLAVE` (contraseña de aplicación de Gmail).
+   La `SECRET_KEY` se genera sola.
+4. Render instala `requirements.txt` y arranca con
+   `gunicorn app:app --bind 0.0.0.0:$PORT`.
 
-1. Cambia las credenciales y la `SECRET_KEY`.
-2. Desactiva `debug=True`.
-3. Usa un servidor de producción como **Waitress** (Windows) o **Gunicorn**
-   (Linux).
-4. Ten en cuenta que SQLite es un archivo: en algunos hostings el disco es
-   temporal. Para producción conviene PostgreSQL.
+La dirección será parecida a `https://muebles-hermanos-mendoza.onrender.com`.
+El plan gratuito se duerme cuando no hay visitas; la primera carga puede tardar
+unos segundos.
 
-> Los formularios no envían correos todavía: los pedidos se guardan en la base
-> de datos y se consultan en el panel del taller.
+- Los **pedidos, usuarios, colores y fotos subidas** se guardan en PostgreSQL o
+  en la tabla `imagenes`, así que sobreviven a los reinicios. Las ilustraciones
+  originales siguen en `static/img/`.
+- En local se sigue usando SQLite (`muebles.db`) y `iniciar.bat` activa
+  `FLASK_DEBUG=1`. En Render el debug está apagado.
+- Antes de dar la dirección a clientes, cambia la contraseña del
+  administrador y configura el correo de recuperación.
