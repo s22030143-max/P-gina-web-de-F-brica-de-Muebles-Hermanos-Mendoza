@@ -73,9 +73,10 @@ Al abrir <http://127.0.0.1:5001> aparece **una sola ventana de inicio de sesión
 con correo y contraseña. El tipo de acceso se decide automáticamente según la
 cuenta:
 
-- **Cuenta del administrador** (control total):
-  - Correo: `HermanosMendoza@gmail.com`
-  - Contraseña: `mendoza2026`
+- **Cuenta del administrador** (control total): correo
+  `hermanosmendoza@gmail.com`. La contraseña no se guarda en este archivo: se
+  configura con la variable `ADMIN_PASSWORD` y se puede cambiar desde
+  **Cambiar contraseña** en el panel.
 - **Cualquier otra cuenta registrada:** acceso de cliente (solo consultar
   catálogo, nuevos modelos, colores y hacer pedidos).
 
