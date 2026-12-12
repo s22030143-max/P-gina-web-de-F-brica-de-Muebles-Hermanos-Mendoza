@@ -10,12 +10,15 @@
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  {% macro nombre_marca() -%}
+  <strong><span class="letra-gorro">H<span class="gorro-navideno gorro-navideno--h" aria-hidden="true"></span></span>ermanos <span class="letra-gorro">M<span class="gorro-navideno gorro-navideno--m" aria-hidden="true"></span></span>endoza</strong>
+  {%- endmacro %}
   <header class="cabecera" id="cabecera">
     <nav class="nav contenedor" aria-label="Navegación principal">
       <a class="marca" href="{{ url_for('inicio') }}">
         <span class="marca-icono" aria-hidden="true">HM</span>
         <span class="marca-texto">
-          <strong>Hermanos Mendoza</strong>
+          {{ nombre_marca() }}
           <small>Fábrica de muebles</small>
         </span>
       </a>
@@ -76,7 +79,7 @@
         <a class="marca marca--pie" href="{{ url_for('inicio') }}">
           <span class="marca-icono" aria-hidden="true">HM</span>
           <span class="marca-texto">
-            <strong>Hermanos Mendoza</strong>
+            {{ nombre_marca() }}
             <small>Fábrica de muebles</small>
           </span>
         </a>

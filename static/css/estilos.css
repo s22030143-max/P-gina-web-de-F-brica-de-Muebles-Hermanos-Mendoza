@@ -3657,3 +3657,26 @@ a {
     justify-content: center;
   }
 }
+
+/* ---------- Gorros navideños sobre la H y la M ---------- */
+
+.letra-gorro {
+  position: relative;
+  display: inline-block;
+}
+
+.gorro-navideno {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 0.22em);
+  width: 1.12em;
+  height: 1.12em;
+  transform: translateX(-50%) rotate(-12deg);
+  background: url("../img/gorro-navideno.svg") center / contain no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+.gorro-navideno--m {
+  transform: translateX(-50%) rotate(8deg) scaleX(-1);
+}

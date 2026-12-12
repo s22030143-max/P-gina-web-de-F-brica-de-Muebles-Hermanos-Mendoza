@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="titulo-gorro">
+  <title id="titulo-gorro">Gorro navideño</title>
+  <defs>
+    <linearGradient id="rojo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e63946"/>
+      <stop offset="0.55" stop-color="#c1121f"/>
+      <stop offset="1" stop-color="#8b0a16"/>
+    </linearGradient>
+    <linearGradient id="blanco" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6dede"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cono rojo -->
+  <path d="M12 78 C16 48 32 20 54 9 C63 5 73 7 80 14 C88 22 89 34 85 46 C80 61 78 71 80 80 Z" fill="url(#rojo)"/>
+  <!-- Sombra del pliegue -->
+  <path d="M54 9 C63 5 73 7 80 14 C88 22 89 34 85 46 C82 56 80 64 80 72 C70 74 62 76 56 80 C56 60 58 34 54 9 Z" fill="#7f0a14" opacity="0.22"/>
+  <!-- Brillo suave -->
+  <path d="M26 64 C31 39 44 20 60 13 C64 11 68 12 71 14 C62 18 51 32 45 48 C41 59 39 69 39 78 C33 76 28 71 26 64 Z" fill="#ffffff" opacity="0.14"/>
+  <!-- Banda de piel -->
+  <path d="M6 80 C6 71 13 66 23 68 C36 71 55 71 71 68 C82 66 94 70 95 80 C96 90 87 97 76 96 C58 94 36 95 20 97 C11 98 6 91 6 82 Z" fill="url(#blanco)"/>
+  <!-- Volumen de la banda -->
+  <path d="M6 82 C6 91 11 98 20 97 C36 95 58 94 76 96 C87 97 96 90 95 80 C94 86 86 90 76 89 C58 87 35 88 20 91 C12 92 8 88 6 82 Z" fill="#d9cfcf" opacity="0.55"/>
+  <!-- Pompón -->
+  <circle cx="91" cy="73" r="12" fill="url(#blanco)"/>
+  <circle cx="91" cy="73" r="12" fill="none" stroke="#d9cfcf" stroke-width="1.5" opacity="0.6"/>
+</svg>
