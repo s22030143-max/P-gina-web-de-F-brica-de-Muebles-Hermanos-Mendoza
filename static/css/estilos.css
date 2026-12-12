@@ -3576,6 +3576,20 @@ a {
   color: #6f6365;
 }
 
+/* El boton del interruptor va sobre una tarjeta clara: forzamos vino
+   para que no herede el estilo blanco pensado para fondos oscuros. */
+.admin-mantenimiento .boton {
+  border-color: var(--vino);
+  background: var(--vino);
+  color: #ffffff;
+}
+
+.admin-mantenimiento .boton:hover {
+  border-color: var(--vino-oscuro);
+  background: var(--vino-oscuro);
+  color: #ffffff;
+}
+
 @media (max-width: 520px) {
   .admin-mantenimiento {
     flex-direction: column;
