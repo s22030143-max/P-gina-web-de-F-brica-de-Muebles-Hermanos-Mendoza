@@ -49,6 +49,11 @@ en una base de datos.
   Pide el correo, envía un enlace válido durante 30 minutos y permite poner una
   contraseña nueva en `/restablecer/<token>`. El enlace se puede usar una sola
   vez. El mensaje mostrado es siempre el mismo, incluso si el correo no existe.
+- **Modo mantenimiento:** en **Administrar modelos** hay un interruptor para
+  cerrar la página mientras se actualiza. Los visitantes ven el aviso con el
+  triángulo de advertencia y el mensaje «Estamos en proceso de actualización
+  y/o mantenimiento. Por favor, vuelve más tarde». El administrador puede
+  seguir entrando al panel para desactivarlo.
 
 ## Base de datos
 
@@ -142,6 +147,7 @@ mi-pagina-web/
 │   ├── registro.html          # Crear cuenta de cliente
 │   ├── recuperar.html         # Enviar enlace de recuperación
 │   ├── restablecer.html       # Escribir la contraseña nueva
+│   ├── mantenimiento.html     # Aviso cuando la página está cerrada
 │   ├── admin_pedidos.html     # Panel de pedidos del taller
 │   ├── admin_modelos.html     # Lista de modelos del panel
 │   ├── admin_modelo_nuevo.html  # Formulario para crear modelos

@@ -3467,3 +3467,127 @@ a {
     font-size: 0.8rem;
   }
 }
+
+/* ---------- Modo mantenimiento ---------- */
+
+.mantenimiento-banner {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  padding: 0.6rem 1rem;
+  background: #f4c400;
+  color: #141414;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mantenimiento-banner a {
+  color: #5a1622;
+  text-decoration: underline;
+}
+
+.admin-mantenimiento {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.4rem 0 0;
+  padding: 18px 20px;
+  border: 1px solid rgba(90, 22, 34, 0.18);
+  border-radius: 16px;
+  background: #f6eef0;
+}
+
+.admin-mantenimiento strong {
+  display: block;
+  color: var(--vino);
+  font-size: 1rem;
+}
+
+.admin-mantenimiento p {
+  margin: 0.35rem 0 0;
+  max-width: 62ch;
+  font-size: 0.85rem;
+  color: #6f6365;
+}
+
+.admin-mantenimiento--activo {
+  background: #fff4c2;
+  border-color: rgba(160, 120, 0, 0.35);
+}
+
+.admin-mantenimiento--activo strong {
+  color: #7a5a00;
+}
+
+.mantenimiento {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: radial-gradient(circle at 50% 0%, #7a2635 0%, #5a1622 55%, #3a0c14 100%);
+  font-family: var(--sans);
+  color: var(--tinta);
+}
+
+.mantenimiento-caja {
+  width: min(560px, 100%);
+  padding: clamp(30px, 6vw, 48px) clamp(22px, 5vw, 38px);
+  border-radius: 24px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+.mantenimiento-imagen {
+  display: block;
+  width: min(210px, 56vw);
+  height: auto;
+  margin: 0 auto 18px;
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.18));
+}
+
+.mantenimiento-caja .etiqueta {
+  color: var(--vino);
+}
+
+.mantenimiento-caja h1 {
+  margin: 0.35rem 0 0.9rem;
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.12;
+  color: var(--vino);
+}
+
+.mantenimiento-texto {
+  margin: 0 auto;
+  max-width: 38ch;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #4a3f41;
+}
+
+.mantenimiento-nota {
+  margin: 1.2rem 0 0;
+  font-size: 0.82rem;
+  color: #6f6365;
+}
+
+@media (max-width: 520px) {
+  .admin-mantenimiento {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-mantenimiento form {
+    width: 100%;
+  }
+
+  .admin-mantenimiento .boton {
+    width: 100%;
+    justify-content: center;
+  }
+}

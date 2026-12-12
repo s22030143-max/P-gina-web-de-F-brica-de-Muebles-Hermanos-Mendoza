@@ -49,6 +49,13 @@
     </nav>
   </header>
 
+  {% if mantenimiento_activo and usuario and usuario.rol == 'admin' %}
+    <div class="mantenimiento-banner" role="status">
+      Modo mantenimiento activo: los visitantes ven el aviso.
+      <a href="{{ url_for('admin_modelos') }}">Ir al panel para desactivarlo</a>
+    </div>
+  {% endif %}
+
   {% with mensajes = get_flashed_messages(with_categories=true) %}
     {% if mensajes %}
       <div class="contenedor avisos" role="status">

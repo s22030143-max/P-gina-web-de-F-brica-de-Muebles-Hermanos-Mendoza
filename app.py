@@ -118,6 +118,15 @@ class Imagen(db.Model):
     creado_en = db.Column(db.DateTime, nullable=False, default=datetime.now)
 
 
+class Ajuste(db.Model):
+    """Configuración general del sitio (por ahora, el modo mantenimiento)."""
+
+    __tablename__ = "ajustes"
+
+    id = db.Column(db.Integer, primary_key=True)
+    mantenimiento = db.Column(db.Boolean, default=False, nullable=False)
+
+
 class Producto(db.Model):
     __tablename__ = "productos"
 
@@ -333,6 +342,9 @@ def inicializar_base():
         db.create_all()
         asegurar_columnas_producto()
 
+        if db.session.get(Ajuste, 1) is None:
+            db.session.add(Ajuste(id=1, mantenimiento=False))
+
         if Producto.query.count() == 0:
             db.session.add_all(Producto(**datos) for datos in PRODUCTOS_INICIALES)
         db.session.flush()
@@ -425,6 +437,7 @@ def utilidades():
         "moneda": MONEDA,
         "usuario": usuario_actual(),
         "url_whatsapp": url_whatsapp,
+        "mantenimiento_activo": en_mantenimiento(),
     }
 
 
@@ -443,6 +456,30 @@ def usuario_actual():
     if not session.get("usuario_id"):
         return None
     return db.session.get(Usuario, session["usuario_id"])
+
+
+def en_mantenimiento():
+    """Indica si el sitio está cerrado por mantenimiento."""
+    ajuste = db.session.get(Ajuste, 1)
+    return bool(ajuste and ajuste.mantenimiento)
+
+
+@app.before_request
+def aplicar_mantenimiento():
+    """Muestra el aviso a los visitantes, pero deja entrar al administrador."""
+    if request.path.startswith(("/static/", "/imagen/")):
+        return None
+    if not en_mantenimiento():
+        return None
+    if session.get("rol") == "admin":
+        return None
+    if request.path.startswith(("/acceso", "/salir")):
+        return None
+    return (
+        render_template("mantenimiento.html"),
+        503,
+        {"Retry-After": "3600", "Cache-Control": "no-store"},
+    )
 
 
 def requiere_acceso(funcion):
@@ -901,6 +938,27 @@ def leer_datos_producto():
 def admin_modelos():
     productos = Producto.query.order_by(Producto.id).all()
     return render_template("admin_modelos.html", productos=productos)
+
+
+@app.post("/admin/mantenimiento")
+@requiere_admin
+def admin_mantenimiento():
+    ajuste = db.session.get(Ajuste, 1)
+    if ajuste is None:
+        ajuste = Ajuste(id=1, mantenimiento=False)
+        db.session.add(ajuste)
+    ajuste.mantenimiento = not ajuste.mantenimiento
+    db.session.commit()
+
+    if ajuste.mantenimiento:
+        flash(
+            "Modo mantenimiento activado. Los visitantes verán el aviso; tú "
+            "puedes seguir usando el panel para desactivarlo.",
+            "ok",
+        )
+    else:
+        flash("Modo mantenimiento desactivado. La página vuelve a estar abierta.", "ok")
+    return redirect(url_for("admin_modelos"))
 
 
 @app.route("/admin/modelos/nuevo", methods=["GET", "POST"])

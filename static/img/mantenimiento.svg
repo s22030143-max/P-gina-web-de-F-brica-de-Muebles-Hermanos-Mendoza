@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="titulo-mantenimiento">
+  <title id="titulo-mantenimiento">Aviso de mantenimiento</title>
+  <defs>
+    <linearGradient id="amarillo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe45c"/>
+      <stop offset="1" stop-color="#f4c400"/>
+    </linearGradient>
+  </defs>
+  <path d="M256 42 486 442H26Z" fill="url(#amarillo)" stroke="#141414" stroke-width="30" stroke-linejoin="round"/>
+  <rect x="231" y="168" width="50" height="150" rx="25" fill="#141414"/>
+  <circle cx="256" cy="372" r="27" fill="#141414"/>
+</svg>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5a1622">
+  <meta name="robots" content="noindex">
+  <title>Estamos en mantenimiento · Hermanos Mendoza</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body class="mantenimiento">
+  <main class="mantenimiento-caja">
+    <img class="mantenimiento-imagen"
+         src="{{ url_for('imagen', nombre='mantenimiento.svg') }}"
+         alt="Triángulo de advertencia" width="220" height="220">
+    <p class="etiqueta">Hermanos Mendoza</p>
+    <h1>Estamos en mantenimiento</h1>
+    <p class="mantenimiento-texto">
+      Estamos en proceso de actualización y/o mantenimiento.
+      Por favor, vuelve más tarde.
+    </p>
+    <p class="mantenimiento-nota">Gracias por tu paciencia.</p>
+  </main>
+</body>
+</html>

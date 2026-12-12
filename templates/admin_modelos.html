@@ -18,6 +18,28 @@
       </div>
     </div>
 
+    <div class="admin-mantenimiento {% if mantenimiento_activo %}admin-mantenimiento--activo{% endif %}">
+      <div>
+        <strong>Modo mantenimiento</strong>
+        <p>
+          {% if mantenimiento_activo %}
+            La página está cerrada para los visitantes. Ellos ven el aviso de mantenimiento.
+            Tú puedes seguir usando el panel.
+          {% else %}
+            Actívalo cuando vayas a actualizar la página. Los visitantes verán un aviso
+            y no podrán entrar hasta que lo desactives.
+          {% endif %}
+        </p>
+      </div>
+      <form method="post" action="{{ url_for('admin_mantenimiento') }}">
+        {% if mantenimiento_activo %}
+          <button class="boton boton--primario" type="submit">Desactivar y abrir la página</button>
+        {% else %}
+          <button class="boton boton--fantasma" type="submit">Activar mantenimiento</button>
+        {% endif %}
+      </form>
+    </div>
+
     {% if productos %}
       <div class="admin-modelos">
         {% for producto in productos %}
