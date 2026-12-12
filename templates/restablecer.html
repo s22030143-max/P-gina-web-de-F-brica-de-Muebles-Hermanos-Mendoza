@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_campo_clave.html" import campo_clave %}
 
 {% block titulo %}Nueva contraseña · Hermanos Mendoza{% endblock %}
 
@@ -10,16 +11,8 @@
     <p class="auth-texto">Cuenta de <strong>{{ correo }}</strong>. Escribe la contraseña nueva dos veces para confirmarla.</p>
 
     <form class="auth-formulario" method="post" action="{{ url_for('restablecer', token=token) }}" autocomplete="off">
-      <div class="campo">
-        <label for="clave">Contraseña nueva</label>
-        <input id="clave" name="clave" type="password" placeholder="Mínimo 6 caracteres"
-               autocomplete="new-password" required>
-      </div>
-      <div class="campo">
-        <label for="confirmar">Repite la contraseña</label>
-        <input id="confirmar" name="confirmar" type="password" placeholder="Escribe la misma contraseña"
-               autocomplete="new-password" required>
-      </div>
+      {{ campo_clave(id="clave", name="clave", label="Contraseña nueva", placeholder="Mínimo 6 caracteres", autocomplete="new-password") }}
+      {{ campo_clave(id="confirmar", name="confirmar", label="Repite la contraseña", placeholder="Escribe la misma contraseña", autocomplete="new-password") }}
       <button class="boton boton--oscuro" type="submit">Guardar contraseña</button>
     </form>
 

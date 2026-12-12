@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_campo_clave.html" import campo_clave %}
 
 {% block titulo %}Crear cuenta de cliente · Hermanos Mendoza{% endblock %}
 
@@ -20,16 +21,8 @@
         <input id="correo" name="correo" type="email" value="{{ form.get('correo', '') }}"
                placeholder="Ingresa tu correo electronico" autocomplete="username" required>
       </div>
-      <div class="campo">
-        <label for="clave">Contraseña</label>
-        <input id="clave" name="clave" type="password"
-               placeholder="Mínimo 6 caracteres" autocomplete="new-password" required>
-      </div>
-      <div class="campo">
-        <label for="confirmar">Confirmar contraseña</label>
-        <input id="confirmar" name="confirmar" type="password"
-               placeholder="Repite tu contraseña" autocomplete="new-password" required>
-      </div>
+      {{ campo_clave(id="clave", name="clave", label="Contraseña", placeholder="Mínimo 6 caracteres", autocomplete="new-password") }}
+      {{ campo_clave(id="confirmar", name="confirmar", label="Confirmar contraseña", placeholder="Repite tu contraseña", autocomplete="new-password") }}
       <button class="boton boton--oscuro" type="submit">Crear cuenta y entrar</button>
     </form>
 

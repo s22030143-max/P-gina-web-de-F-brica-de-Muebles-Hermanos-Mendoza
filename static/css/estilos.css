@@ -3043,6 +3043,58 @@ a {
   margin-top: 0.4rem;
 }
 
+/* ---------- Ver u ocultar la contraseña ---------- */
+
+.campo-clave {
+  position: relative;
+}
+
+.campo-clave input {
+  padding-right: 3rem;
+}
+
+.clave-ojo {
+  position: absolute;
+  top: 50%;
+  right: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--vino);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.clave-ojo:hover {
+  background: rgba(90, 22, 34, 0.1);
+}
+
+.clave-ojo:focus-visible {
+  outline: 2px solid var(--vino);
+  outline-offset: 1px;
+}
+
+.clave-ojo-icono {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.clave-ojo-icono--ocultar,
+.clave-ojo--activo .clave-ojo-icono--ver {
+  display: none;
+}
+
+.clave-ojo--activo .clave-ojo-icono--ocultar {
+  display: block;
+}
+
 .auth-volver {
   display: inline-block;
   margin-top: 1.6rem;

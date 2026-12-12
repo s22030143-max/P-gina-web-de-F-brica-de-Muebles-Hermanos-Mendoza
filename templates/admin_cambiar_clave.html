@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_campo_clave.html" import campo_clave %}
 
 {% block titulo %}Cambiar contraseña · Hermanos Mendoza{% endblock %}
 
@@ -10,21 +11,9 @@
     <p class="auth-texto">Escribe tu contraseña actual y luego la nueva. La nueva debe tener al menos 6 caracteres.</p>
 
     <form class="auth-formulario" method="post" action="{{ url_for('admin_cambiar_clave') }}">
-      <div class="campo">
-        <label for="actual">Contraseña actual</label>
-        <input id="actual" name="actual" type="password"
-               placeholder="Tu contraseña actual" autocomplete="current-password" required>
-      </div>
-      <div class="campo">
-        <label for="nueva">Nueva contraseña</label>
-        <input id="nueva" name="nueva" type="password"
-               placeholder="Mínimo 6 caracteres" autocomplete="new-password" required>
-      </div>
-      <div class="campo">
-        <label for="confirmar">Confirmar nueva contraseña</label>
-        <input id="confirmar" name="confirmar" type="password"
-               placeholder="Repite la nueva contraseña" autocomplete="new-password" required>
-      </div>
+      {{ campo_clave(id="actual", name="actual", label="Contraseña actual", placeholder="Tu contraseña actual", autocomplete="current-password") }}
+      {{ campo_clave(id="nueva", name="nueva", label="Nueva contraseña", placeholder="Mínimo 6 caracteres", autocomplete="new-password") }}
+      {{ campo_clave(id="confirmar", name="confirmar", label="Confirmar nueva contraseña", placeholder="Repite la nueva contraseña", autocomplete="new-password") }}
       <button class="boton boton--oscuro" type="submit">Guardar nueva contraseña</button>
     </form>
 

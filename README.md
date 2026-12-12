@@ -45,6 +45,8 @@ en una base de datos.
   WhatsApp Business.
 - **Cambiar contraseña:** opción del menú del administrador (`/admin/cambiar-clave`)
   para actualizar su contraseña cuando quiera, verificando la anterior.
+- **Ver la contraseña:** todos los campos de contraseña (acceso, registro,
+  recuperación y cambio) tienen un ojito para mostrarla u ocultarla.
 - **Recuperar contraseña:** enlace «¿Olvidaste tu contraseña?» en `/acceso`.
   Pide el correo, envía un enlace válido durante 30 minutos y permite poner una
   contraseña nueva en `/restablecer/<token>`. El enlace se puede usar una sola
@@ -140,6 +142,7 @@ mi-pagina-web/
 ├── requirements.txt
 ├── templates/
 │   ├── base.html              # Cabecera, navegación y pie comunes
+│   ├── _campo_clave.html      # Campo de contraseña con ojito para verla
 │   ├── index.html             # Página de inicio
 │   ├── catalogo.html          # Catálogo con filtros
 │   ├── pedido.html            # Formulario y confirmación de pedido

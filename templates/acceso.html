@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_campo_clave.html" import campo_clave %}
 
 {% block titulo %}Iniciar sesión · Hermanos Mendoza{% endblock %}
 
@@ -16,11 +17,7 @@
         <input id="correo" name="correo" type="email" value="{{ correo }}"
                placeholder="Ingrese su correo Electronico" autocomplete="off" required>
       </div>
-      <div class="campo">
-        <label for="clave">Contraseña</label>
-        <input id="clave" name="clave" type="password"
-               placeholder="Tu contraseña" autocomplete="new-password" required>
-      </div>
+      {{ campo_clave(id="clave", name="clave", label="Contraseña", placeholder="Tu contraseña", autocomplete="new-password") }}
       <button class="boton boton--oscuro" type="submit">Entrar a la página</button>
     </form>
 

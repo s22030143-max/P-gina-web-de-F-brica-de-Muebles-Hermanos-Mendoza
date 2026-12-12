@@ -183,3 +183,19 @@ if (listaColores && botonAgregarColor) {
   listaColores.querySelectorAll(".color-fila").forEach(pintarBarra);
   actualizarBotonesQuitar();
 }
+
+// Mostrar u ocultar la contraseña con el ojito
+document.querySelectorAll("[data-clave-ojo]").forEach((boton) => {
+  const grupo = boton.closest(".campo-clave");
+  const campo = grupo ? grupo.querySelector("input") : null;
+  if (!campo) return;
+
+  boton.addEventListener("click", () => {
+    const visible = campo.type === "text";
+    campo.type = visible ? "password" : "text";
+    boton.classList.toggle("clave-ojo--activo", !visible);
+    boton.setAttribute("aria-pressed", String(!visible));
+    boton.setAttribute("aria-label", visible ? "Mostrar contraseña" : "Ocultar contraseña");
+    boton.setAttribute("title", visible ? "Mostrar contraseña" : "Ocultar contraseña");
+  });
+});
